@@ -1,0 +1,111 @@
+.item-locations-page {
+  padding-bottom: 90rpx;
+}
+
+.current-card {
+  margin-top: 30rpx;
+  padding: 28rpx;
+}
+
+.section-kicker {
+  color: var(--color-muted);
+  font-size: 23rpx;
+}
+
+.current-path {
+  margin-top: 8rpx;
+  color: var(--color-primary);
+  font-size: 32rpx;
+  font-weight: 650;
+}
+
+.guide-note {
+  margin: 22rpx 6rpx 8rpx;
+  color: var(--color-muted);
+  font-size: 24rpx;
+}
+
+.appearance-list {
+  margin-top: 24rpx;
+}
+
+.appearance-card {
+  margin-bottom: 18rpx;
+  padding: 26rpx;
+}
+
+.appearance-main {
+  min-width: 0;
+}
+
+.appearance-path {
+  overflow-wrap: anywhere;
+  font-size: 29rpx;
+  font-weight: 620;
+}
+
+.deleted-label {
+  display: inline-flex;
+  margin-top: 10rpx;
+  padding: 5rpx 12rpx;
+  border-radius: 999rpx;
+  background: #eee8dc;
+  color: var(--color-muted);
+  font-size: 21rpx;
+}
+
+.appearance-actions {
+  display: flex;
+  margin-top: 22rpx;
+  padding-top: 20rpx;
+  border-top: 1rpx solid var(--color-line);
+}
+
+.appearance-actions button {
+  min-height: 68rpx;
+  margin: 0;
+  border-radius: 18rpx;
+  font-size: 25rpx;
+  line-height: 1;
+}
+
+.found-button {
+  flex: 1;
+  background: var(--color-primary-soft);
+  color: var(--color-primary);
+}
+
+.remove-button {
+  width: 132rpx;
+  margin-left: 14rpx !important;
+  background: #faece9;
+  color: var(--color-danger);
+}
+
+.remove-button-alone {
+  margin-left: 0 !important;
+}
+
+.empty-card {
+  margin-top: 24rpx;
+  padding: 46rpx 30rpx;
+  text-align: center;
+}
+
+.empty-title {
+  font-size: 30rpx;
+  font-weight: 650;
+}
+
+.empty-note,
+.inactive-note {
+  margin-top: 12rpx;
+  color: var(--color-muted);
+  font-size: 24rpx;
+}
+
+.inactive-note {
+  padding: 20rpx 24rpx;
+  border-radius: 18rpx;
+  background: #eee8dc;
+}

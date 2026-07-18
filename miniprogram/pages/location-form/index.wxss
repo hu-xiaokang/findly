@@ -1,0 +1,45 @@
+.form-page {
+  padding-top: 38rpx;
+  padding-bottom: 80rpx;
+}
+
+.ai-create-card {
+  display: flex;
+  align-items: center;
+  margin-bottom: 34rpx;
+  padding: 22rpx;
+}
+
+.ai-create-icon {
+  display: flex;
+  width: 68rpx;
+  height: 68rpx;
+  align-items: center;
+  justify-content: center;
+  margin-right: 16rpx;
+  border-radius: 18rpx;
+  background: var(--color-primary);
+  color: #fff;
+  font-size: 32rpx;
+}
+
+.ai-create-main {
+  min-width: 0;
+  flex: 1;
+}
+
+.ai-create-title {
+  color: var(--color-primary);
+  font-size: 27rpx;
+  font-weight: 700;
+}
+
+.ai-create-text {
+  margin-top: 4rpx;
+  color: var(--color-muted);
+  font-size: 22rpx;
+}
+
+.save-button {
+  margin-top: 50rpx;
+}

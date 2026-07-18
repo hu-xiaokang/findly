@@ -1,0 +1,47 @@
+<view class="page picker-page">
+  <view class="breadcrumb card">
+    <text class="crumb root-crumb" bindtap="goRoot">全部位置</text>
+    <block wx:for="{{breadcrumbs}}" wx:key="id">
+      <text class="crumb-separator">›</text>
+      <text class="crumb" data-id="{{item.id}}" bindtap="goBreadcrumb">{{item.name}}</text>
+    </block>
+  </view>
+
+  <button
+    wx:if="{{canSelectCurrent}}"
+    class="primary-button select-current"
+    bindtap="selectCurrent"
+  >
+    选择“{{currentName}}”
+  </button>
+
+  <view class="section">
+    <view class="section-heading">
+      <text class="section-title">下级位置</text>
+      <text class="page-subtitle">{{children.length}} 个</text>
+    </view>
+
+    <view wx:if="{{children.length}}">
+      <view
+        wx:for="{{children}}"
+        wx:key="id"
+        class="picker-row card"
+        data-id="{{item.id}}"
+        bindtap="enterLocation"
+      >
+        <view class="picker-icon">⌂</view>
+        <view class="picker-main">
+          <view class="picker-name">{{item.name}}</view>
+          <view class="picker-meta">{{item.childCount}} 个子位置 · {{item.itemCount}} 件直接物品</view>
+        </view>
+        <text class="chevron">›</text>
+      </view>
+    </view>
+
+    <view wx:else class="empty card">
+      <view class="empty-icon">□</view>
+      <view class="empty-title">这里没有下级位置</view>
+      <view class="empty-text">{{canSelectCurrent ? '可以直接选择当前位置。' : '返回上一级选择其他位置。'}}</view>
+    </view>
+  </view>
+</view>

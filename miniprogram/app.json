@@ -1,0 +1,50 @@
+{
+  "pages": [
+    "pages/home/index",
+    "pages/ai-input/index",
+    "pages/ai-confirm/index",
+    "pages/ai-settings/index",
+    "pages/ai-location-input/index",
+    "pages/ai-location-confirm/index",
+    "pages/expiry/index",
+    "pages/review/index",
+    "pages/locations/index",
+    "pages/my/index",
+    "pages/location-detail/index",
+    "pages/location-form/index",
+    "pages/location-picker/index",
+    "pages/item-detail/index",
+    "pages/item-locations/index",
+    "pages/item-form/index",
+    "pages/restore-preview/index"
+  ],
+  "window": {
+    "navigationBarBackgroundColor": "#F7F3EA",
+    "navigationBarTextStyle": "black",
+    "navigationBarTitleText": "在手边",
+    "backgroundColor": "#F7F3EA",
+    "backgroundTextStyle": "dark"
+  },
+  "tabBar": {
+    "color": "#8B8B82",
+    "selectedColor": "#245C45",
+    "backgroundColor": "#FFFDF8",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/home/index",
+        "text": "首页"
+      },
+      {
+        "pagePath": "pages/locations/index",
+        "text": "位置"
+      },
+      {
+        "pagePath": "pages/my/index",
+        "text": "我的"
+      }
+    ]
+  },
+  "lazyCodeLoading": "requiredComponents",
+  "sitemapLocation": "sitemap.json"
+}

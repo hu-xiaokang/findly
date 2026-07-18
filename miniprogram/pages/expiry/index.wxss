@@ -1,0 +1,262 @@
+.expiry-page {
+  padding-top: 34rpx;
+  padding-bottom: 90rpx;
+}
+
+.expiry-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+}
+
+.header-copy {
+  min-width: 0;
+  flex: 1;
+}
+
+.add-food-button {
+  flex: none;
+  min-height: 66rpx;
+  margin: 0 0 3rpx 20rpx;
+  padding: 0 20rpx;
+  border-radius: 33rpx;
+  background: var(--color-primary);
+  color: #fff;
+  font-size: 24rpx;
+  font-weight: 650;
+  line-height: 66rpx;
+}
+
+.expiry-summary {
+  display: flex;
+  margin-top: 30rpx;
+  padding: 28rpx 8rpx;
+}
+
+.summary-cell {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+}
+
+.summary-cell + .summary-cell {
+  border-left: 1rpx solid var(--color-line);
+}
+
+.summary-number {
+  color: var(--color-primary);
+  font-size: 40rpx;
+  font-weight: 750;
+}
+
+.danger-number {
+  color: var(--color-danger);
+}
+
+.warning-number {
+  color: var(--color-accent);
+}
+
+.summary-label {
+  margin-top: 4rpx;
+  color: var(--color-muted);
+  font-size: 22rpx;
+}
+
+.tabs {
+  display: flex;
+  margin: 30rpx 0 20rpx;
+  padding: 6rpx;
+  border-radius: 20rpx;
+  background: #ebe6dc;
+}
+
+.tab {
+  flex: 1;
+  padding: 14rpx 6rpx;
+  border-radius: 16rpx;
+  color: var(--color-muted);
+  font-size: 23rpx;
+  text-align: center;
+}
+
+.tab.active {
+  background: var(--color-card);
+  color: var(--color-primary);
+  font-weight: 650;
+  box-shadow: 0 4rpx 14rpx rgba(68, 62, 48, 0.08);
+}
+
+.expiry-item {
+  margin-bottom: 18rpx;
+}
+
+.item-click-area {
+  display: flex;
+  align-items: center;
+  padding: 22rpx;
+}
+
+.item-thumb {
+  flex: none;
+  width: 96rpx;
+  height: 96rpx;
+  margin-right: 18rpx;
+  border-radius: 18rpx;
+}
+
+.item-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #fff1cf;
+  color: #8c641a;
+  font-size: 32rpx;
+  font-weight: 700;
+}
+
+.item-main {
+  min-width: 0;
+  flex: 1;
+}
+
+.item-name-line {
+  display: flex;
+  align-items: baseline;
+}
+
+.item-name {
+  overflow: hidden;
+  font-size: 30rpx;
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.quantity {
+  flex: none;
+  margin-left: 10rpx;
+  color: var(--color-accent);
+  font-size: 22rpx;
+}
+
+.single-line {
+  overflow: hidden;
+  margin-top: 4rpx;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.expiry-status {
+  display: inline-block;
+  margin-top: 9rpx;
+  padding: 5rpx 13rpx;
+  border-radius: 999rpx;
+  font-size: 22rpx;
+}
+
+.expiry-expired {
+  background: #f8dfdc;
+  color: #a13f38;
+}
+
+.expiry-today {
+  background: #fbe7d3;
+  color: #a45825;
+}
+
+.expiry-warning {
+  background: #fff1cf;
+  color: #8c641a;
+}
+
+.expiry-future {
+  background: var(--color-primary-soft);
+  color: var(--color-primary);
+}
+
+.no-date {
+  background: #eee8dc;
+  color: var(--color-muted);
+}
+
+.snoozed-label {
+  display: inline-block;
+  margin: 8rpx 0 0 8rpx;
+  color: var(--color-muted);
+  font-size: 21rpx;
+}
+
+.processed-meta {
+  margin-top: 8rpx;
+  color: var(--color-muted);
+  font-size: 22rpx;
+}
+
+.food-actions {
+  display: flex;
+  flex-wrap: wrap;
+  padding: 14rpx 16rpx 6rpx;
+  border-top: 1rpx solid var(--color-line);
+}
+
+.food-action {
+  min-height: 58rpx;
+  margin: 0 8rpx 8rpx 0;
+  padding: 0 19rpx;
+  border-radius: 29rpx;
+  background: #f0ede6;
+  color: var(--color-text);
+  font-size: 23rpx;
+  line-height: 58rpx;
+}
+
+.primary-action {
+  background: var(--color-primary-soft);
+  color: var(--color-primary);
+  font-weight: 650;
+}
+
+.danger-action {
+  background: #faece9;
+  color: var(--color-danger);
+}
+
+.processed-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 13rpx 18rpx;
+  border-top: 1rpx solid var(--color-line);
+  color: var(--color-muted);
+  font-size: 22rpx;
+}
+
+.restore-button {
+  min-height: 54rpx;
+  margin: 0 0 0 14rpx;
+  padding: 0 18rpx;
+  border-radius: 27rpx;
+  background: var(--color-primary-soft);
+  color: var(--color-primary);
+  font-size: 22rpx;
+  line-height: 54rpx;
+}
+
+.expiry-empty {
+  margin-top: 28rpx;
+}
+
+.empty-button {
+  width: 300rpx;
+  margin: 0 auto;
+}
+
+.safety-note {
+  margin: 34rpx 12rpx 0;
+  color: #9a978f;
+  font-size: 21rpx;
+  line-height: 1.7;
+  text-align: center;
+}

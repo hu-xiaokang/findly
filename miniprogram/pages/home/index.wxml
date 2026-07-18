@@ -1,0 +1,266 @@
+<view class="page home-page">
+  <view class="hero">
+    <view class="brand-row">
+      <view>
+        <view class="hero-eyebrow">在手边</view>
+        <view class="page-title">家里的东西，心里有数</view>
+      </view>
+      <view class="inventory-pill">记着 {{activeItemCount}} 件</view>
+    </view>
+    <view class="page-subtitle">需要时想得起来，变化时顺手确认。</view>
+  </view>
+
+  <view class="search-card card">
+    <text class="search-icon">⌕</text>
+    <input
+      class="search-input"
+      value="{{query}}"
+      placeholder="问问家里的记忆，例如：护照放哪了"
+      confirm-type="search"
+      bindinput="onQueryInput"
+      bindconfirm="onSearchConfirm"
+    />
+  </view>
+
+  <view class="filter-row">
+    <view class="filter-chip {{locationFilterId ? 'active' : ''}}" bindtap="chooseLocationFilter">
+      <text>{{locationFilterName || '按位置'}}</text>
+      <text wx:if="{{locationFilterId}}" class="chip-close" catchtap="clearLocationFilter">×</text>
+    </view>
+    <picker
+      range="{{tagFilterOptions}}"
+      value="{{tagFilterIndex}}"
+      bindchange="onTagFilterChange"
+    >
+      <view class="filter-chip {{tagFilter ? 'active' : ''}}">
+        <text>{{tagFilter || '按标签'}}</text>
+        <text wx:if="{{tagFilter}}" class="chip-close" catchtap="clearTagFilter">×</text>
+      </view>
+    </picker>
+  </view>
+
+  <block wx:if="{{showResults}}">
+    <view class="section result-section">
+      <view class="section-heading">
+        <text class="section-title">查询结果</text>
+        <text class="result-count">{{resultCount}} 条记忆</text>
+      </view>
+
+      <view wx:if="{{results.length}}">
+        <view
+          wx:for="{{results}}"
+          wx:key="id"
+          class="item-row card"
+          data-id="{{item.id}}"
+          bindtap="openItem"
+        >
+          <image wx:if="{{item.imagePath}}" class="item-thumb" src="{{item.imagePath}}" mode="aspectFill" />
+          <view wx:else class="item-thumb item-placeholder {{item.categoryClass}}">
+            {{item.category === 'food' ? '食' : (item.category === 'medicine' ? '药' : '物')}}
+          </view>
+          <view class="item-main">
+            <view class="item-name-line">
+              <text class="item-name">{{item.name}}</text>
+              <text wx:if="{{item.quantityLabel}}" class="quantity">{{item.quantityLabel}}</text>
+            </view>
+            <view class="path-text">{{item.memoryStatement}}</view>
+            <view class="meta-row">
+              <text class="category-badge {{item.categoryClass}}">{{item.categoryLabel}}</text>
+              <text wx:if="{{item.important}}" class="important-badge">重要</text>
+              <text wx:if="{{item.status !== 'active'}}" class="important-badge">{{item.statusLabel}}</text>
+              <text wx:else class="item-expiry">{{item.memory.label}}</text>
+              <text
+                wx:if="{{item.expiryMeta.shouldRemind}}"
+                class="item-expiry {{item.expiryMeta.badgeClass}}"
+              >{{item.expiryMeta.label}}</text>
+            </view>
+          </view>
+          <text
+            wx:if="{{item.status === 'active'}}"
+            class="confirm-chip"
+            data-id="{{item.id}}"
+            catchtap="confirmResult"
+          >仍在这里</text>
+          <text class="chevron">›</text>
+        </view>
+      </view>
+
+      <view wx:else class="empty card">
+        <view class="empty-icon">⌕</view>
+        <view class="empty-title">暂时没有这件物品的记录</view>
+        <view class="empty-text">可以换个简称搜索，或者现在把它记下来。</view>
+        <button class="secondary-button empty-button" bindtap="openAddMenu">添加物品</button>
+      </view>
+    </view>
+  </block>
+
+  <block wx:else>
+    <view class="quick-actions">
+      <view class="quick-card add-quick" bindtap="openAddMenu">
+        <view class="quick-icon">＋</view>
+        <view class="quick-title">记一件</view>
+        <view class="quick-text">物品或食品</view>
+      </view>
+      <view class="quick-card ai-quick" bindtap="openAiInput">
+        <view class="quick-icon">✦</view>
+        <view class="quick-title">说一句</view>
+        <view class="quick-text">智能拆解录入</view>
+      </view>
+      <view class="quick-card food-quick" bindtap="openExpiry">
+        <view class="quick-icon">◷</view>
+        <view class="quick-title">到期提醒</view>
+        <view class="quick-text">{{foodReminderCount ? foodReminderCount + ' 件待处理' : foodCount + ' 件已记录'}}</view>
+      </view>
+      <view class="quick-card" bindtap="openReview">
+        <view class="quick-icon">✓</view>
+        <view class="quick-title">顺手确认</view>
+        <view class="quick-text">{{reviewCount ? reviewCount + ' 件待确认' : '记忆都很新'}}</view>
+      </view>
+    </view>
+
+    <view wx:if="{{foodReminderCount}}" class="section food-section">
+      <view class="section-heading">
+        <view>
+          <view class="section-kicker">别过期</view>
+          <text class="section-title">今天要处理</text>
+        </view>
+        <text class="section-action" bindtap="openExpiry">全部 {{foodReminderCount}} 件 ›</text>
+      </view>
+      <view class="food-board card">
+        <view
+          wx:for="{{attentionFoods}}"
+          wx:key="id"
+          class="food-row"
+          data-id="{{item.id}}"
+          bindtap="openItem"
+        >
+          <view class="food-day {{item.expiryMeta.badgeClass}}">
+            <text class="food-day-main">{{item.expiryMeta.daysLeft === null ? '本月' : (item.expiryMeta.daysLeft < 0 ? '过期' : item.expiryMeta.daysLeft)}}</text>
+            <text class="food-day-unit" wx:if="{{item.expiryMeta.daysLeft !== null && item.expiryMeta.daysLeft >= 0}}">天</text>
+          </view>
+          <view class="food-main">
+            <view class="food-name">{{item.name}}</view>
+            <view class="food-meta">{{item.quantityLabel}} · {{item.path}}</view>
+          </view>
+          <text class="food-status">{{item.expiryMeta.label}} ›</text>
+        </view>
+        <view class="food-board-action" bindtap="openExpiry">
+          及时处理，避免过期后才想起
+        </view>
+      </view>
+    </view>
+
+    <view wx:if="{{reviewItems.length}}" class="section">
+      <view class="section-heading">
+        <view>
+          <view class="section-kicker green-kicker">顺手确认</view>
+          <text class="section-title">这些记忆有点久了</text>
+        </view>
+        <text class="section-action" bindtap="openReview">全部 {{reviewCount}} 件 ›</text>
+      </view>
+      <view
+        wx:for="{{reviewItems}}"
+        wx:key="id"
+        class="important-item card"
+        data-id="{{item.id}}"
+        bindtap="openItem"
+      >
+        <view class="important-main">
+          <view class="important-name">{{item.name}}</view>
+          <view class="path-text single-line">{{item.path}}</view>
+          <view class="path-text single-line">{{item.memory.description}}</view>
+        </view>
+        <text class="confirm-chip" data-id="{{item.id}}" catchtap="confirmResult">仍在这里</text>
+      </view>
+    </view>
+
+    <view wx:if="{{importantItems.length}}" class="section">
+      <view class="section-heading">
+        <view>
+          <view class="section-kicker green-kicker">找得到</view>
+          <text class="section-title">重要物品</text>
+        </view>
+        <text class="result-count">{{importantItems.length}} 件常用记录</text>
+      </view>
+      <view class="important-list">
+        <view
+          wx:for="{{importantItems}}"
+          wx:key="id"
+          class="important-item card"
+          data-id="{{item.id}}"
+          bindtap="openItem"
+        >
+          <view class="important-mark">★</view>
+          <view class="important-main">
+            <view class="important-name">{{item.name}}</view>
+            <view class="path-text single-line">{{item.path}}</view>
+            <view class="path-text single-line">{{item.memory.description}}</view>
+          </view>
+          <text class="chevron">›</text>
+        </view>
+      </view>
+    </view>
+
+    <view wx:if="{{recentSearches.length}}" class="section recent-search-section">
+      <view class="section-heading">
+        <text class="section-title small-title">最近查过</text>
+        <text class="section-action muted-action" bindtap="clearRecent">清空</text>
+      </view>
+      <view class="recent-searches">
+        <view
+          wx:for="{{recentSearches}}"
+          wx:key="*this"
+          class="recent-chip"
+          data-query="{{item}}"
+          bindtap="useRecentSearch"
+        >{{item}}</view>
+      </view>
+    </view>
+
+    <view class="section">
+      <view class="section-heading">
+        <view>
+          <view class="section-kicker green-kicker">查得清</view>
+          <text class="section-title">最近更新</text>
+        </view>
+        <text wx:if="{{recentItems.length}}" class="result-count">共记着 {{activeItemCount}} 件</text>
+      </view>
+
+      <view wx:if="{{recentItems.length}}">
+        <view
+          wx:for="{{recentItems}}"
+          wx:key="id"
+          class="item-row card"
+          data-id="{{item.id}}"
+          bindtap="openItem"
+        >
+          <image wx:if="{{item.imagePath}}" class="item-thumb" src="{{item.imagePath}}" mode="aspectFill" />
+          <view wx:else class="item-thumb item-placeholder {{item.categoryClass}}">
+            {{item.category === 'food' ? '食' : (item.category === 'medicine' ? '药' : '物')}}
+          </view>
+          <view class="item-main">
+            <view class="item-name-line">
+              <text class="item-name">{{item.name}}</text>
+              <text wx:if="{{item.quantityLabel}}" class="quantity">{{item.quantityLabel}}</text>
+            </view>
+            <view class="path-text single-line">{{item.memoryStatement}}</view>
+            <view class="meta-row">
+              <text class="category-badge {{item.categoryClass}}">{{item.categoryLabel}}</text>
+              <text wx:if="{{item.important}}" class="important-badge">重要</text>
+            </view>
+          </view>
+          <text class="chevron">›</text>
+        </view>
+      </view>
+
+      <view wx:else class="empty card">
+        <view class="empty-icon">⌂</view>
+        <view class="empty-title">先记下一件真正会找的东西</view>
+        <view class="empty-text">可以从护照、备用钥匙、常用药或冰箱里的临期食品开始。</view>
+        <button class="secondary-button empty-button" bindtap="openAddMenu">添加第一件物品</button>
+      </view>
+    </view>
+  </block>
+
+  <view class="fab" bindtap="openAddMenu">＋</view>
+</view>

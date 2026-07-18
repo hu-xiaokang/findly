@@ -1,0 +1,67 @@
+.picker-page {
+  padding-bottom: 80rpx;
+}
+
+.breadcrumb {
+  overflow-x: auto;
+  padding: 20rpx 22rpx;
+  white-space: nowrap;
+}
+
+.crumb {
+  color: var(--color-primary);
+  font-size: 26rpx;
+}
+
+.root-crumb {
+  font-weight: 650;
+}
+
+.crumb-separator {
+  margin: 0 12rpx;
+  color: #aaa99f;
+}
+
+.select-current {
+  margin-top: 24rpx;
+}
+
+.picker-row {
+  display: flex;
+  align-items: center;
+  margin-bottom: 16rpx;
+  padding: 22rpx;
+}
+
+.picker-icon {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 76rpx;
+  height: 76rpx;
+  margin-right: 18rpx;
+  border-radius: 18rpx;
+  background: var(--color-primary-soft);
+  color: var(--color-primary);
+  font-size: 34rpx;
+}
+
+.picker-main {
+  min-width: 0;
+  flex: 1;
+}
+
+.picker-name {
+  overflow: hidden;
+  font-size: 30rpx;
+  font-weight: 620;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.picker-meta {
+  margin-top: 6rpx;
+  color: var(--color-muted);
+  font-size: 23rpx;
+}

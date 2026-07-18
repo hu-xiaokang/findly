@@ -1,0 +1,98 @@
+<view wx:if="{{item}}" class="page item-detail-page">
+  <view class="photo-hero {{item.imagePath ? '' : 'photo-empty'}}" bindtap="previewPhoto">
+    <image wx:if="{{item.imagePath}}" src="{{item.imagePath}}" mode="aspectFill" />
+    <view wx:else class="photo-fallback">
+      <text class="fallback-mark">物</text>
+      <text>暂未添加照片</text>
+    </view>
+  </view>
+
+  <view class="main-detail-card card">
+    <view class="name-row">
+      <view class="name-main">
+        <view class="detail-name">{{item.name}}</view>
+        <view class="identity-row">
+          <text class="category-badge category-{{item.category}}">{{categoryLabel}}</text>
+          <text wx:if="{{item.important}}" class="important-badge">★ 重要物品</text>
+          <text wx:if="{{item.status === 'active' && item.trackingMode !== 'memory'}}" class="status-badge">{{stockLabel}}</text>
+          <text wx:if="{{item.status !== 'active'}}" class="status-badge">{{statusLabel}}</text>
+        </view>
+      </view>
+      <view wx:if="{{quantityLabel}}" class="detail-quantity">{{quantityLabel}}</view>
+    </view>
+
+    <view wx:if="{{item.status !== 'active'}}" class="processed-banner">
+      这条记忆已结束，历史仍会保留。如有需要可以恢复。
+    </view>
+
+    <view class="detail-block">
+      <view class="detail-label">存放位置</view>
+      <view class="location-path">{{locationPath}}</view>
+      <view class="remind-text">{{memoryMeta.label}} · {{memoryMeta.description}} · {{trackingLabel}}</view>
+      <view class="past-location-link" bindtap="openPastLocations">
+        <view>
+          <view class="past-location-title">曾放过的位置</view>
+          <view class="past-location-note">{{pastLocationLabel}}</view>
+        </view>
+        <text class="past-location-chevron">›</text>
+      </view>
+    </view>
+
+    <view wx:if="{{item.tags.length}}" class="detail-block">
+      <view class="detail-label">标签</view>
+      <view>
+        <text wx:for="{{item.tags}}" wx:key="*this" class="tag">{{item}}</text>
+      </view>
+    </view>
+
+    <view wx:if="{{item.expiryDate}}" class="detail-block expiry-block">
+      <view class="detail-label">过期时间</view>
+      <view class="expiry-line">
+        <text class="expiry-date">{{item.expiryDate}}</text>
+        <text class="expiry-badge {{expiryMeta.badgeClass}}">{{expiryMeta.label}}</text>
+      </view>
+      <view wx:if="{{item.expiryPrecision === 'month'}}" class="precision-note">具体日期未提供</view>
+      <view wx:if="{{item.expirySourceText}}" class="source-text">原始描述：{{item.expirySourceText}}</view>
+      <view class="remind-text">{{remindLabel}}</view>
+    </view>
+
+    <view wx:if="{{item.remark}}" class="detail-block">
+      <view class="detail-label">备注</view>
+      <view class="remark-text">{{item.remark}}</view>
+    </view>
+
+    <view class="updated-line">最后确认：{{confirmedLabel}}</view>
+    <view class="updated-line">资料更新：{{updatedLabel}}</view>
+  </view>
+
+  <view class="action-grid">
+    <button class="secondary-button" bindtap="editItem">编辑</button>
+    <button wx:if="{{item.status === 'active'}}" class="secondary-button" bindtap="confirmHere">仍在这里</button>
+    <button wx:else class="secondary-button" bindtap="restoreItem">恢复记录</button>
+  </view>
+  <button wx:if="{{item.status === 'active'}}" class="ghost-button important-button" bindtap="moveItem">移动位置</button>
+  <button class="ghost-button important-button" bindtap="toggleImportant">
+    {{item.important ? '取消重要标记' : '★ 设为重要物品'}}
+  </button>
+  <view wx:if="{{item.status === 'active' && item.trackingMode !== 'memory'}}" class="food-action-grid">
+    <button class="secondary-button" bindtap="markAvailable">还有</button>
+    <button class="secondary-button" bindtap="markLow">不多了</button>
+  </view>
+  <view wx:if="{{item.status === 'active'}}" class="food-action-grid">
+    <button class="primary-button" bindtap="finishItem">{{finishLabel}}</button>
+    <button class="danger-button" bindtap="discardItem">丢弃</button>
+  </view>
+  <button
+    wx:if="{{item.status === 'active' && item.trackingMode === 'expiry'}}"
+    class="ghost-button important-button"
+    bindtap="remindTomorrow"
+  >明天再提醒</button>
+
+  <view wx:if="{{activities.length}}" class="activity-card card">
+    <view class="detail-label">最近变化</view>
+    <view wx:for="{{activities}}" wx:key="id" class="updated-line">
+      {{item.summary}} · {{item.timeLabel}}
+    </view>
+  </view>
+  <button class="danger-button delete-button" bindtap="deleteItem">删除物品</button>
+</view>

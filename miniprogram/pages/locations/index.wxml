@@ -1,0 +1,62 @@
+<view class="page">
+  <view class="locations-header">
+    <view>
+      <view class="page-title">位置</view>
+      <view class="page-subtitle">一层一层，建立你的收纳地图。</view>
+    </view>
+    <button class="header-add" bindtap="addLocation">＋ 新建</button>
+  </view>
+
+  <view class="ai-location-card card" bindtap="openAiLocationCreate">
+    <view class="ai-location-icon">✦</view>
+    <view class="ai-location-main">
+      <view class="ai-location-title">一句话创建位置</view>
+      <view class="ai-location-text">
+        描述房间和收纳容器，自动匹配已有位置并补齐缺失结构
+      </view>
+    </view>
+    <text class="chevron">›</text>
+  </view>
+
+  <view wx:if="{{locations.length}}" class="summary-card card">
+    <view class="summary-item">
+      <text class="summary-number">{{totalLocations}}</text>
+      <text class="summary-label">个位置</text>
+    </view>
+    <view class="summary-divider"></view>
+    <view class="summary-item">
+      <text class="summary-number">{{totalItems}}</text>
+      <text class="summary-label">件物品</text>
+    </view>
+  </view>
+
+  <view wx:if="{{locations.length}}" class="section">
+    <view
+      wx:for="{{locations}}"
+      wx:key="id"
+      class="location-row card"
+      data-id="{{item.id}}"
+      bindtap="openLocation"
+    >
+      <image wx:if="{{item.imagePath}}" class="location-thumb" src="{{item.imagePath}}" mode="aspectFill" />
+      <view wx:else class="location-thumb location-placeholder">⌂</view>
+      <view class="location-main">
+        <view class="location-name">{{item.name}}</view>
+        <view class="location-meta">
+          <text>{{item.childCount}} 个子位置</text>
+          <text class="dot">·</text>
+          <text>{{item.totalItemCount}} 件物品</text>
+        </view>
+      </view>
+      <text class="chevron">›</text>
+    </view>
+  </view>
+
+  <view wx:else class="empty card first-empty">
+    <view class="empty-icon">⌂</view>
+    <view class="empty-title">创建第一个位置</view>
+    <view class="empty-text">建议先建立位置结构，再录入物品。可以手动创建，也可以一句话描述多个空间。</view>
+    <button class="primary-button empty-action" bindtap="openAiLocationCreate">一句话创建</button>
+    <button class="secondary-button manual-empty-action" bindtap="addLocation">手动创建</button>
+  </view>
+</view>

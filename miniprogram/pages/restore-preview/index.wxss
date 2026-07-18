@@ -1,0 +1,63 @@
+.restore-page {
+  padding-top: 34rpx;
+}
+
+.restore-hero {
+  padding: 10rpx 6rpx 34rpx;
+  text-align: center;
+}
+
+.restore-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 110rpx;
+  height: 110rpx;
+  margin: 0 auto 20rpx;
+  border-radius: 55rpx;
+  background: var(--color-primary-soft);
+  color: var(--color-primary);
+  font-size: 56rpx;
+}
+
+.summary {
+  padding: 10rpx 26rpx;
+}
+
+.summary-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 88rpx;
+}
+
+.summary-row + .summary-row {
+  border-top: 1rpx solid var(--color-line);
+}
+
+.summary-label {
+  color: var(--color-muted);
+}
+
+.summary-value {
+  font-weight: 650;
+}
+
+.warning {
+  margin-top: 24rpx;
+  padding: 26rpx;
+  border-color: #efd6c9;
+  background: #fff8f3;
+}
+
+.warning-title {
+  margin-bottom: 14rpx;
+  color: var(--color-danger);
+  font-weight: 650;
+}
+
+.warning-item {
+  margin-top: 8rpx;
+  color: #735f55;
+  font-size: 25rpx;
+}

@@ -1,0 +1,126 @@
+.ai-input-page {
+  padding-top: 48rpx;
+  padding-bottom: 80rpx;
+  text-align: center;
+}
+
+.ai-mark {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100rpx;
+  height: 100rpx;
+  margin: 0 auto 20rpx;
+  border-radius: 50rpx;
+  background: var(--color-primary);
+  color: #fff;
+  font-size: 48rpx;
+}
+
+.setup-card {
+  margin-top: 30rpx;
+  padding: 24rpx;
+  text-align: left;
+}
+
+.setup-title {
+  font-weight: 650;
+}
+
+.setup-text {
+  margin-top: 6rpx;
+  color: var(--color-muted);
+  font-size: 24rpx;
+}
+
+.setup-button {
+  margin-top: 18rpx;
+}
+
+.location-match-note {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 22rpx;
+  padding: 20rpx 22rpx;
+  text-align: left;
+}
+
+.context-title {
+  color: var(--color-primary);
+  font-size: 25rpx;
+  font-weight: 700;
+}
+
+.context-text {
+  margin-top: 5rpx;
+  color: var(--color-muted);
+  font-size: 22rpx;
+}
+
+.context-action {
+  flex: none;
+  margin-left: 16rpx;
+  color: var(--color-primary);
+  font-size: 24rpx;
+}
+
+.input-card {
+  margin-top: 22rpx;
+  padding: 22rpx;
+  text-align: left;
+}
+
+.ai-textarea {
+  width: 100%;
+  min-height: 300rpx;
+  font-size: 31rpx;
+}
+
+.counter {
+  color: var(--color-muted);
+  font-size: 22rpx;
+  text-align: right;
+}
+
+.examples {
+  margin-top: 26rpx;
+  text-align: left;
+}
+
+.examples-title {
+  margin-bottom: 12rpx;
+  color: var(--color-muted);
+  font-size: 24rpx;
+}
+
+.example-chip {
+  display: inline-block;
+  margin: 0 10rpx 12rpx 0;
+  padding: 12rpx 18rpx;
+  border-radius: 999rpx;
+  background: #ece7dc;
+  font-size: 24rpx;
+}
+
+.recognize-button {
+  margin-top: 32rpx;
+}
+
+.cancel-button {
+  margin-top: 14rpx;
+}
+
+.manual-link {
+  margin-top: 18rpx;
+  background: transparent;
+  color: var(--color-primary);
+  font-size: 26rpx;
+}
+
+.privacy-footnote {
+  margin-top: 36rpx;
+  color: var(--color-muted);
+  font-size: 22rpx;
+  text-align: left;
+}

@@ -1,0 +1,288 @@
+.ai-confirm-page {
+  padding-top: 30rpx;
+  padding-bottom: 190rpx;
+}
+
+.confirm-header {
+  padding: 0 4rpx 24rpx;
+}
+
+.model-warning {
+  margin-bottom: 20rpx;
+  padding: 22rpx;
+  border-color: #efd6b9;
+  background: #fff8eb;
+}
+
+.warning-title {
+  color: #8c641a;
+  font-weight: 650;
+}
+
+.warning-text {
+  margin-top: 6rpx;
+  color: #7e6640;
+  font-size: 24rpx;
+}
+
+.operation-card {
+  margin-bottom: 22rpx;
+  padding: 26rpx;
+}
+
+.operation-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 26rpx;
+}
+
+.operation-type {
+  color: var(--color-primary);
+  font-size: 32rpx;
+  font-weight: 750;
+}
+
+.remove-operation {
+  color: var(--color-danger);
+  font-size: 24rpx;
+}
+
+.edit-field,
+.resolution-block {
+  margin-top: 24rpx;
+}
+
+.edit-label {
+  display: block;
+  margin-bottom: 9rpx;
+  color: var(--color-muted);
+  font-size: 24rpx;
+}
+
+.important-confirm-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 18rpx;
+  padding: 18rpx;
+  border-radius: 16rpx;
+  background: #f4f0e7;
+}
+
+.important-confirm-title {
+  font-size: 25rpx;
+  font-weight: 650;
+}
+
+.reminder-confirm-value {
+  margin-top: 14rpx;
+  color: var(--color-primary);
+  font-size: 24rpx;
+}
+
+.mini-input,
+.mini-textarea,
+.selected-value,
+.picker-value {
+  width: 100%;
+  border: 1rpx solid var(--color-line);
+  border-radius: 16rpx;
+  background: #fff;
+  font-size: 27rpx;
+}
+
+.mini-input,
+.selected-value,
+.picker-value {
+  min-height: 76rpx;
+  padding: 0 18rpx;
+  line-height: 76rpx;
+}
+
+.mini-textarea {
+  min-height: 130rpx;
+  padding: 16rpx 18rpx;
+}
+
+.inline-fields {
+  display: flex;
+}
+
+.location-edit-row {
+  display: flex;
+  align-items: center;
+}
+
+.location-text-input {
+  min-width: 0;
+  flex: 1;
+}
+
+.apply-location-button {
+  width: 116rpx;
+  min-height: 76rpx;
+  margin: 0 0 0 12rpx;
+  border-radius: 16rpx;
+  background: var(--color-primary);
+  color: #fff;
+  font-size: 24rpx;
+  line-height: 76rpx;
+}
+
+.location-edit-help,
+.location-unsaved,
+.location-normalized {
+  margin-top: 7rpx;
+  color: var(--color-muted);
+  font-size: 21rpx;
+}
+
+.location-unsaved {
+  color: var(--color-accent);
+}
+
+.location-normalized {
+  color: var(--color-primary);
+}
+
+.quantity-field {
+  width: 190rpx;
+}
+
+.unit-field {
+  min-width: 0;
+  flex: 1;
+  margin-left: 12rpx;
+}
+
+.default-note {
+  margin-top: 7rpx;
+  color: var(--color-accent);
+  font-size: 22rpx;
+}
+
+.candidate-list {
+  margin-top: 10rpx;
+}
+
+.candidate {
+  margin-top: 9rpx;
+  padding: 14rpx 16rpx;
+  border: 1rpx solid var(--color-line);
+  border-radius: 14rpx;
+  font-size: 24rpx;
+}
+
+.candidate.selected {
+  border-color: #8eb39a;
+  background: var(--color-primary-soft);
+  color: var(--color-primary);
+}
+
+.missing-action {
+  display: flex;
+  justify-content: space-between;
+  padding: 16rpx;
+  border-radius: 14rpx;
+  background: #fff2e9;
+  color: #8a5a3c;
+  font-size: 24rpx;
+}
+
+.inline-action {
+  color: var(--color-primary);
+  font-weight: 650;
+}
+
+.proposed-location {
+  padding: 16rpx;
+  border: 1rpx dashed #d4a37f;
+  border-radius: 16rpx;
+  background: #fff8f1;
+  font-size: 25rpx;
+}
+
+.assisted-location-note {
+  margin-top: 8rpx;
+  color: var(--color-muted);
+  font-size: 21rpx;
+  line-height: 1.5;
+}
+
+.accept-button,
+.choose-button {
+  min-height: 62rpx;
+  margin: 14rpx 0 0;
+  border-radius: 16rpx;
+  background: var(--color-primary-soft);
+  color: var(--color-primary);
+  font-size: 24rpx;
+  line-height: 62rpx;
+}
+
+.accept-button.accepted {
+  background: var(--color-primary);
+  color: #fff;
+}
+
+.choose-button {
+  width: 100%;
+}
+
+.duplicate-block {
+  margin-top: 24rpx;
+  padding: 18rpx;
+  border-radius: 16rpx;
+  background: #fff5e5;
+}
+
+.duplicate-title {
+  color: #8c641a;
+  font-size: 24rpx;
+}
+
+.choice-row {
+  display: flex;
+  margin-top: 12rpx;
+}
+
+.choice-button {
+  flex: 1;
+  min-height: 62rpx;
+  border: 1rpx solid #ecd5a7;
+  border-radius: 14rpx;
+  background: #fff;
+  color: #7b6331;
+  font-size: 24rpx;
+  line-height: 62rpx;
+}
+
+.choice-button + .choice-button {
+  margin-left: 10rpx;
+}
+
+.selected-choice {
+  border-color: var(--color-primary);
+  background: var(--color-primary);
+  color: #fff;
+}
+
+.issues {
+  margin-top: 22rpx;
+  padding: 16rpx;
+  border-radius: 14rpx;
+  background: #faece9;
+}
+
+.issue {
+  color: var(--color-danger);
+  font-size: 23rpx;
+}
+
+.cancel-draft {
+  margin: 40rpx 0 10rpx;
+  color: var(--color-danger);
+  font-size: 25rpx;
+  text-align: center;
+}

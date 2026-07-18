@@ -1,0 +1,118 @@
+.item-form-page {
+  padding-top: 38rpx;
+  padding-bottom: 190rpx;
+}
+
+.saved-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 28rpx;
+  padding: 18rpx 22rpx;
+  border-radius: 18rpx;
+  background: var(--color-primary-soft);
+  color: var(--color-primary);
+  font-size: 25rpx;
+}
+
+.food-hint {
+  margin-top: 12rpx;
+  padding: 16rpx 18rpx;
+  border-radius: 16rpx;
+  background: #fff1cf;
+  color: #7e5a19;
+  font-size: 24rpx;
+}
+
+.important-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 30rpx;
+  padding: 22rpx 24rpx;
+}
+
+.important-title {
+  font-size: 28rpx;
+  font-weight: 650;
+}
+
+.important-row .field-help {
+  margin-top: 4rpx;
+}
+
+.finish-link {
+  flex: none;
+  margin-left: 18rpx;
+  font-weight: 700;
+}
+
+.more-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 22rpx 0 30rpx;
+  padding: 24rpx 4rpx;
+  border-top: 1rpx solid var(--color-line);
+  border-bottom: 1rpx solid var(--color-line);
+  color: var(--color-primary);
+  font-weight: 600;
+}
+
+.more-arrow {
+  font-size: 34rpx;
+}
+
+.more-panel {
+  padding-top: 4rpx;
+}
+
+.field-help {
+  margin-top: 10rpx;
+  color: var(--color-muted);
+  font-size: 23rpx;
+}
+
+.expiry-options {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 14rpx;
+}
+
+.precision-selector {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12rpx;
+  color: var(--color-muted);
+  font-size: 25rpx;
+}
+
+.precision-value {
+  color: var(--color-primary);
+}
+
+.reminder-value {
+  color: var(--color-primary);
+  font-size: 25rpx;
+}
+
+.clear-expiry {
+  color: var(--color-danger);
+  font-size: 25rpx;
+}
+
+.quantity-fields {
+  display: flex;
+}
+
+.quantity-input {
+  width: 200rpx;
+}
+
+.unit-input {
+  min-width: 0;
+  flex: 1;
+  margin-left: 14rpx;
+}

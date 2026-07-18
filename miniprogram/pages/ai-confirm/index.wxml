@@ -1,0 +1,300 @@
+<view wx:if="{{draft}}" class="page ai-confirm-page">
+  <view class="confirm-header">
+    <view class="page-title">确认识别结果</view>
+    <view class="page-subtitle">逐项检查。只有点击“确认入库”后才会写入本地数据。</view>
+  </view>
+
+  <view wx:if="{{modelWarnings.length}}" class="model-warning card">
+    <view class="warning-title">模型提示</view>
+    <view wx:for="{{modelWarnings}}" wx:key="*this" class="warning-text">• {{item}}</view>
+  </view>
+
+  <view
+    wx:for="{{operations}}"
+    wx:for-index="operationIndex"
+    wx:key="clientOperationId"
+    class="operation-card card"
+  >
+    <view class="operation-header">
+      <view class="operation-type">{{item.typeLabel}}</view>
+      <text class="remove-operation" data-index="{{operationIndex}}" bindtap="removeOperation">删除此项</text>
+    </view>
+
+    <view class="edit-field">
+      <text class="edit-label">物品名称</text>
+      <input
+        class="mini-input"
+        value="{{item.itemName}}"
+        maxlength="50"
+        data-index="{{operationIndex}}"
+        data-field="itemName"
+        bindinput="onFieldInput"
+      />
+    </view>
+
+    <view wx:if="{{item.type !== 'add_item'}}" class="resolution-block">
+      <view class="edit-label">操作对象</view>
+      <view wx:if="{{item.itemResolution.selectedItemId}}" class="selected-value">
+        {{item.itemName}} · {{item.originalItemPath}}
+      </view>
+      <view wx:if="{{item.itemCandidates.length > 1}}" class="candidate-list">
+        <view
+          wx:for="{{item.itemCandidates}}"
+          wx:for-item="candidate"
+          wx:key="id"
+          class="candidate {{item.itemResolution.selectedItemId === candidate.id ? 'selected' : ''}}"
+          data-index="{{operationIndex}}"
+          data-id="{{candidate.id}}"
+          bindtap="selectItemCandidate"
+        >{{candidate.name}} · {{candidate.path}}</view>
+      </view>
+      <view wx:if="{{item.itemResolution.status === 'missing'}}" class="missing-action">
+        <text>没有找到同名物品</text>
+        <text wx:if="{{item.canConvertToAdd}}" class="inline-action" data-index="{{operationIndex}}" bindtap="convertToAdd">改为新增</text>
+      </view>
+    </view>
+
+    <view wx:if="{{item.semanticHint}}" class="selected-value">{{item.semanticHint}}</view>
+    <view wx:if="{{item.showStockChoice}}" class="choice-row">
+      <button
+        class="choice-button {{item.stockLevel === 'available' ? 'selected-choice' : ''}}"
+        data-index="{{operationIndex}}"
+        data-level="available"
+        bindtap="chooseStockLevel"
+      >还有</button>
+      <button
+        class="choice-button {{item.stockLevel === 'low' ? 'selected-choice' : ''}}"
+        data-index="{{operationIndex}}"
+        data-level="low"
+        bindtap="chooseStockLevel"
+      >不多了</button>
+    </view>
+
+    <view wx:if="{{item.showDetails}}" class="edit-field">
+      <text class="edit-label">物品类型</text>
+      <picker
+        range="{{itemCategoryLabels}}"
+        value="{{item.categoryIndex}}"
+        data-index="{{operationIndex}}"
+        bindchange="onCategoryChange"
+      >
+        <view class="picker-value">{{itemCategoryLabels[item.categoryIndex]}} ›</view>
+      </picker>
+      <view class="important-confirm-row">
+        <view>
+          <view class="important-confirm-title">重要、容易忘记</view>
+          <view class="default-note">开启后显示在首页重要物品中</view>
+        </view>
+        <switch
+          color="#245C45"
+          checked="{{item.important}}"
+          data-index="{{operationIndex}}"
+          bindchange="onImportantChange"
+        />
+      </view>
+    </view>
+
+    <view wx:if="{{item.showDetails}}" class="edit-field">
+      <text class="edit-label">数量与单位</text>
+      <view class="inline-fields">
+        <input
+          class="mini-input quantity-field"
+          value="{{item.quantityText}}"
+          type="number"
+          placeholder="不确定可留空"
+          data-index="{{operationIndex}}"
+          data-field="quantity"
+          bindinput="onFieldInput"
+        />
+        <input
+          class="mini-input unit-field"
+          value="{{item.quantityUnit}}"
+          maxlength="12"
+          placeholder="包、盒等"
+          data-index="{{operationIndex}}"
+          data-field="quantityUnit"
+          bindinput="onFieldInput"
+        />
+      </view>
+      <view wx:if="{{item.type === 'add_item' && !item.quantityProvided}}" class="default-note">用户未提供，将不记录精确数量</view>
+    </view>
+
+    <view wx:if="{{item.needsLocation}}" class="edit-field">
+      <view class="edit-label">存放位置</view>
+      <view class="location-edit-row">
+        <input
+          class="mini-input location-text-input"
+          value="{{item.locationText}}"
+          maxlength="520"
+          placeholder="卧室 → 柜子 → 第二层"
+          confirm-type="done"
+          data-index="{{operationIndex}}"
+          bindinput="onLocationTextInput"
+          bindconfirm="applyLocationText"
+        />
+        <button
+          class="apply-location-button"
+          data-index="{{operationIndex}}"
+          bindtap="applyLocationText"
+        >应用</button>
+      </view>
+      <view class="location-edit-help">
+        用“→”分隔层级。修改后点击应用，系统会重新关联已有位置。
+      </view>
+      <view wx:if="{{item.locationDirty}}" class="location-unsaved">
+        位置修改尚未应用
+      </view>
+      <view wx:if="{{item.warnings.length}}" class="location-normalized">
+        <view wx:for="{{item.warnings}}" wx:for-item="warning" wx:key="*this">✓ {{warning}}</view>
+      </view>
+      <view wx:if="{{item.locationPath}}" class="selected-value">{{item.locationPath}}</view>
+      <view wx:if="{{item.proposedPath}}" class="proposed-location">
+        <view>将创建：{{item.proposedPath}}</view>
+        <view class="assisted-location-note">这是物品录入的辅助补充。完整位置结构建议到“位置”页统一创建和维护。</view>
+        <button
+          class="accept-button {{item.acceptCreateLocation ? 'accepted' : ''}}"
+          data-index="{{operationIndex}}"
+          bindtap="toggleCreateLocation"
+        >{{item.acceptCreateLocation ? '✓ 已同意创建' : '同意创建位置'}}</button>
+      </view>
+      <view wx:if="{{item.locationCandidates.length > 1}}" class="candidate-list">
+        <view
+          wx:for="{{item.locationCandidates}}"
+          wx:for-item="candidate"
+          wx:key="id"
+          class="candidate {{item.locationResolution.matchedLocationId === candidate.id ? 'selected' : ''}}"
+          data-index="{{operationIndex}}"
+          data-id="{{candidate.id}}"
+          bindtap="selectLocationCandidate"
+        >{{candidate.path}}</view>
+      </view>
+      <button class="choose-button" data-index="{{operationIndex}}" bindtap="chooseLocation">
+        {{item.locationPath ? '改选已有位置' : '选择已有位置'}}
+      </button>
+    </view>
+
+    <view wx:if="{{item.showDetails}}" class="edit-field">
+      <text class="edit-label">保质期</text>
+      <picker
+        range="{{expiryPrecisionLabels}}"
+        value="{{item.expiryPrecisionIndex}}"
+        data-index="{{operationIndex}}"
+        bindchange="onExpiryPrecisionChange"
+      >
+        <view class="picker-value">{{expiryPrecisionLabels[item.expiryPrecisionIndex]}} ›</view>
+      </picker>
+      <picker
+        wx:if="{{item.expiryPrecision !== 'none'}}"
+        mode="date"
+        fields="{{item.expiryPickerFields}}"
+        value="{{item.expiryDate}}"
+        data-index="{{operationIndex}}"
+        bindchange="onExpiryDateChange"
+      >
+        <view class="selected-value">{{item.expiryDate || '选择日期'}}</view>
+      </picker>
+      <view wx:if="{{item.expiryPrecision === 'month'}}" class="default-note">具体日期未提供</view>
+      <view wx:if="{{item.expirySourceText}}" class="default-note">原文：{{item.expirySourceText}}</view>
+      <picker
+        wx:if="{{item.expiryPrecision !== 'none'}}"
+        range="{{reminderLabels}}"
+        value="{{item.reminderIndex}}"
+        data-index="{{operationIndex}}"
+        bindchange="onReminderChange"
+      >
+        <view class="reminder-confirm-value">{{reminderLabels[item.reminderIndex]}} ›</view>
+      </picker>
+    </view>
+
+    <view wx:if="{{item.showDetails}}" class="edit-field">
+      <text class="edit-label">标签</text>
+      <input
+        class="mini-input"
+        value="{{item.tagsText}}"
+        maxlength="120"
+        placeholder="用逗号分隔"
+        data-index="{{operationIndex}}"
+        data-field="tags"
+        bindinput="onFieldInput"
+      />
+    </view>
+
+    <view wx:if="{{item.showDetails}}" class="edit-field">
+      <text class="edit-label">备注</text>
+      <textarea
+        class="mini-textarea"
+        value="{{item.remark}}"
+        maxlength="500"
+        placeholder="可不填"
+        data-index="{{operationIndex}}"
+        data-field="remark"
+        bindinput="onFieldInput"
+      />
+    </view>
+
+    <view wx:if="{{item.duplicateCandidateId}}" class="duplicate-block">
+      <view class="duplicate-title">发现同名、同位置、同保质期物品</view>
+      <view class="choice-row">
+        <button
+          class="choice-button {{item.duplicateChoice === 'new' ? 'selected-choice' : ''}}"
+          data-index="{{operationIndex}}"
+          data-choice="new"
+          bindtap="chooseDuplicate"
+        >新增一条</button>
+        <button
+          class="choice-button {{item.duplicateChoice === 'merge_quantity' ? 'selected-choice' : ''}}"
+          data-index="{{operationIndex}}"
+          data-choice="merge_quantity"
+          bindtap="chooseDuplicate"
+        >合并数量</button>
+      </view>
+    </view>
+
+    <view wx:if="{{item.sameNameCandidates.length}}" class="duplicate-block">
+      <view class="duplicate-title">其他位置存在同名物品</view>
+      <view wx:if="{{item.sameNameCandidates.length > 1}}" class="candidate-list">
+        <view
+          wx:for="{{item.sameNameCandidates}}"
+          wx:for-item="candidate"
+          wx:key="id"
+          class="candidate {{candidate.selected ? 'selected' : ''}}"
+          data-index="{{operationIndex}}"
+          data-id="{{candidate.id}}"
+          bindtap="chooseSameNameItem"
+        >{{candidate.name}} · {{candidate.path}}</view>
+      </view>
+      <view wx:else class="selected-value">
+        {{item.sameNameCandidates[0].name}} · {{item.sameNameCandidates[0].path}}
+      </view>
+      <view class="choice-row">
+        <button
+          class="choice-button {{item.sameNameChoice === 'new' ? 'selected-choice' : ''}}"
+          data-index="{{operationIndex}}"
+          data-choice="new"
+          bindtap="chooseSameNameAction"
+        >仍然新增</button>
+        <button
+          class="choice-button {{item.sameNameChoice === 'move_existing' ? 'selected-choice' : ''}}"
+          data-index="{{operationIndex}}"
+          data-choice="move_existing"
+          bindtap="chooseSameNameAction"
+        >移动已有物品</button>
+      </view>
+    </view>
+
+    <view wx:if="{{item.issues.length}}" class="issues">
+      <view wx:for="{{item.issues}}" wx:for-item="issue" wx:key="*this" class="issue">• {{issue}}</view>
+    </view>
+  </view>
+
+  <view class="cancel-draft" bindtap="cancelDraft">取消并删除本次草稿</view>
+
+  <view class="fixed-bottom">
+    <button
+      class="primary-button"
+      disabled="{{!canCommit}}"
+      loading="{{committing}}"
+      bindtap="commit"
+    >{{issueCount ? '还有 ' + issueCount + ' 个问题' : '确认入库'}}</button>
+  </view>
+</view>

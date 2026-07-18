@@ -1,0 +1,101 @@
+.ai-location-confirm-page {
+  padding-top: 34rpx;
+  padding-bottom: 190rpx;
+}
+
+.warning-card,
+.path-card {
+  margin-top: 22rpx;
+  padding: 24rpx;
+}
+
+.warning-card {
+  background: #fff8eb;
+  color: #7e6640;
+  font-size: 23rpx;
+}
+
+.path-header {
+  display: flex;
+  justify-content: space-between;
+  font-size: 27rpx;
+  font-weight: 700;
+}
+
+.remove-link {
+  color: var(--color-danger);
+  font-size: 23rpx;
+  font-weight: 500;
+}
+
+.path-edit-row {
+  display: flex;
+  margin-top: 18rpx;
+}
+
+.path-input {
+  min-width: 0;
+  min-height: 76rpx;
+  flex: 1;
+  padding: 0 18rpx;
+  border: 1rpx solid var(--color-line);
+  border-radius: 16rpx;
+  background: #fff;
+  font-size: 26rpx;
+}
+
+.apply-button {
+  width: 112rpx;
+  min-height: 76rpx;
+  margin-left: 12rpx;
+  border-radius: 16rpx;
+  background: var(--color-primary);
+  color: #fff;
+  font-size: 24rpx;
+  line-height: 76rpx;
+}
+
+.path-help,
+.dirty-note,
+.path-warning,
+.path-issue {
+  margin-top: 8rpx;
+  font-size: 21rpx;
+}
+
+.path-help {
+  color: var(--color-muted);
+}
+
+.dirty-note {
+  color: var(--color-accent);
+}
+
+.status {
+  margin-top: 16rpx;
+  padding: 14rpx 16rpx;
+  border-radius: 14rpx;
+  background: #edf6f0;
+  color: var(--color-primary);
+  font-size: 24rpx;
+}
+
+.status.ambiguous {
+  background: #faece9;
+  color: var(--color-danger);
+}
+
+.path-warning {
+  color: var(--color-primary);
+}
+
+.path-issue {
+  color: var(--color-danger);
+}
+
+.cancel-link {
+  margin-top: 38rpx;
+  color: var(--color-danger);
+  font-size: 24rpx;
+  text-align: center;
+}

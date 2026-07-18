@@ -1,0 +1,104 @@
+<view class="page my-page">
+  <view class="page-title">我的</view>
+  <view class="page-subtitle">核心数据保存在当前微信和设备中，可手动备份。</view>
+
+  <view class="overview card">
+    <view class="overview-cell">
+      <text class="overview-number">{{locationCount}}</text>
+      <text class="overview-label">位置</text>
+    </view>
+    <view class="overview-cell">
+      <text class="overview-number">{{itemCount}}</text>
+      <text class="overview-label">正在记住</text>
+    </view>
+    <view class="overview-cell">
+      <text class="overview-number">{{foodCount}}</text>
+      <text class="overview-label">食品</text>
+    </view>
+  </view>
+
+  <view class="section">
+    <view class="section-title">记忆维护</view>
+    <view class="reminder-card card" bindtap="openReview">
+      <view class="reminder-icon">✓</view>
+      <view class="reminder-main">
+        <view class="backup-title">顺手确认</view>
+        <view class="backup-description">{{reviewCount}} 件记忆建议确认</view>
+      </view>
+      <text class="chevron">›</text>
+    </view>
+  </view>
+
+  <view class="section">
+    <view class="section-title">智能录入</view>
+    <view class="ai-settings-card card" bindtap="openAiSettings">
+      <view class="ai-settings-icon">✦</view>
+      <view class="reminder-main">
+        <view class="backup-title">一句话录入设置</view>
+        <view class="backup-description">
+          {{aiVerified ? '已验证 · ' + aiModel : (aiEnabled ? '尚未验证' : '未启用')}}
+        </view>
+      </view>
+      <text class="chevron">›</text>
+    </view>
+  </view>
+
+  <view class="section">
+    <view class="section-title">到期处理</view>
+    <view class="reminder-card card" bindtap="openExpiry">
+      <view class="reminder-icon">!</view>
+      <view class="reminder-main">
+        <view class="backup-title">食品、药品与处理记录</view>
+        <view class="backup-description">
+          {{expiredCount}} 件已过期 · {{expiringCount}} 件需要尽快处理
+        </view>
+      </view>
+      <text class="chevron">›</text>
+    </view>
+  </view>
+
+  <view class="section">
+    <view class="section-title">数据备份</view>
+    <view class="backup-card card">
+      <view class="backup-icon">⇧</view>
+      <view class="backup-content">
+        <view class="backup-title">导出文字备份</view>
+        <view class="backup-description">包含位置、物品、{{locationAppearanceCount}} 条曾放位置和 {{activityCount}} 条变化记录，不包含 {{photoCount}} 张本地照片。</view>
+        <view class="backup-time">上次备份：{{lastBackupLabel}}</view>
+      </view>
+      <text class="chevron">›</text>
+    </view>
+    <button class="primary-button backup-button" loading="{{exporting}}" bindtap="exportBackup">
+      导出备份文件
+    </button>
+  </view>
+
+  <view wx:if="{{isDevelop}}" class="section">
+    <view class="section-title">开发工具</view>
+    <button class="secondary-button backup-button" bindtap="seedData">重建演示数据</button>
+  </view>
+
+  <view class="section">
+    <view class="section-title">恢复数据</view>
+    <view class="restore-note card">
+      <view class="note-title">覆盖恢复</view>
+      <view class="note-text">选择备份后会先展示内容摘要。确认恢复前不会修改当前数据；照片无法从文字备份恢复。</view>
+    </view>
+    <button class="secondary-button backup-button" loading="{{importing}}" bindtap="importBackup">
+      选择备份文件
+    </button>
+  </view>
+
+  <view class="section">
+    <view class="privacy-card card">
+      <view class="privacy-mark">✓</view>
+      <view>
+        <view class="privacy-title">{{aiEnabled ? '本地数据与智能录入' : '纯本地使用'}}</view>
+        <view class="privacy-text" wx:if="{{!aiEnabled}}">无需注册，不上传服务器，不记录使用行为。卸载小程序、清理数据或更换设备前，请先导出备份。</view>
+        <view class="privacy-text" wx:else>位置和物品默认只保存在当前设备；使用智能录入时，本次输入和已有位置路径会发送到你配置的模型服务，但不发送物品、照片或位置 ID。API Key 不进入备份。</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="version">在手边 · 家庭物品记忆</view>
+</view>

@@ -1,0 +1,92 @@
+<view class="page ai-settings-page">
+  <view class="privacy-notice card">
+    <view class="notice-title">BYOK · 使用你自己的模型密钥</view>
+    <view class="notice-text">API Key 仅保存在当前设备，不进入备份。智能录入时，本次输入和已有位置路径会直接发送到所选模型服务。</view>
+  </view>
+
+  <view class="field switch-field">
+    <view>
+      <view class="field-label">启用智能录入</view>
+      <view class="field-help">关闭后保留设置，但首页不使用 AI</view>
+    </view>
+    <switch color="#245C45" checked="{{enabled}}" bindchange="onEnabledChange" />
+  </view>
+
+  <view class="field">
+    <text class="field-label">服务协议</text>
+    <view class="fixed-value">OpenAI Compatible / Chat Completions</view>
+  </view>
+
+  <view class="field">
+    <text class="field-label required">供应商预设</text>
+    <picker range="{{presetNames}}" value="{{presetIndex}}" bindchange="onPresetChange">
+      <view class="select-field">
+        <text>{{presetNames[presetIndex]}}</text>
+        <text class="chevron">›</text>
+      </view>
+    </picker>
+  </view>
+
+  <view class="field">
+    <text class="field-label required">服务地址</text>
+    <input
+      class="input"
+      value="{{baseUrl}}"
+      disabled="{{!customBaseUrl}}"
+      placeholder="https://example.com/v1"
+      bindinput="onBaseUrlInput"
+    />
+    <view class="field-help">正式版只能访问已在小程序后台登记的 HTTPS request 合法域名</view>
+  </view>
+
+  <view class="field">
+    <text class="field-label required">模型名称</text>
+    <input
+      class="input"
+      value="{{model}}"
+      maxlength="100"
+      placeholder="输入供应商提供的具体模型 ID"
+      bindinput="onModelInput"
+    />
+  </view>
+
+  <view class="field">
+    <text class="field-label required">结构化输出</text>
+    <picker range="{{modeLabels}}" value="{{modeIndex}}" bindchange="onModeChange">
+      <view class="select-field">
+        <text>{{modeLabels[modeIndex]}}</text>
+        <text class="chevron">›</text>
+      </view>
+    </picker>
+    <view wx:if="{{modeIndex > 0}}" class="weak-warning">当前模式约束较弱，识别结果可能需要更多确认。</view>
+  </view>
+
+  <view class="field">
+    <text class="field-label required">API Key</text>
+    <input
+      class="input"
+      value="{{apiKey}}"
+      password
+      maxlength="300"
+      placeholder="{{keyPlaceholder}}"
+      bindinput="onApiKeyInput"
+    />
+    <view class="key-actions">
+      <text wx:if="{{hasSecret}}" class="clear-key" bindtap="clearKey">清除已保存的 Key</text>
+      <text class="key-note">不会回显完整 Key</text>
+    </view>
+  </view>
+
+  <view class="status-card card {{verified ? 'verified' : ''}}">
+    <view class="status-mark">{{verified ? '✓' : '!'}}</view>
+    <view>
+      <view class="status-title">{{verified ? '设置已验证' : '设置尚未验证'}}</view>
+      <view class="status-text">{{verified ? '可以使用一句话录入' : '配置变化后需要重新验证'}}</view>
+    </view>
+  </view>
+
+  <view class="form-actions">
+    <button class="secondary-button" loading="{{validating}}" bindtap="validateSettings">验证设置</button>
+    <button class="primary-button" loading="{{saving}}" bindtap="saveSettings">保存</button>
+  </view>
+</view>

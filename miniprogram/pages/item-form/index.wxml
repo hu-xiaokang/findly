@@ -1,0 +1,195 @@
+<view class="page item-form-page">
+  <view wx:if="{{savedCount}}" class="saved-banner">
+    <text>已连续添加 {{savedCount}} 件，当前位置会继续保留</text>
+    <text class="finish-link" bindtap="finishContinuous">完成</text>
+  </view>
+
+  <view class="field">
+    <text class="field-label required">物品名称</text>
+    <input
+      class="input"
+      value="{{name}}"
+      maxlength="50"
+      focus="{{focusName}}"
+      placeholder="例如：护照、充电器"
+      bindinput="onNameInput"
+    />
+  </view>
+
+  <view class="field">
+    <text class="field-label required">物品类型</text>
+    <picker
+      range="{{categoryOptions}}"
+      value="{{categoryIndex}}"
+      bindchange="onCategoryChange"
+    >
+      <view class="select-field">
+        <text>{{categoryOptions[categoryIndex]}}</text>
+        <text class="chevron">›</text>
+      </view>
+    </picker>
+    <view wx:if="{{categoryIndex === 1}}" class="food-hint">
+      食品可以只记余量，也可以进一步设置到期提醒。
+    </view>
+  </view>
+
+  <view class="important-row card">
+    <view>
+      <view class="important-title">重要、容易忘记</view>
+      <view class="field-help">开启后会显示在首页的重要物品中</view>
+    </view>
+    <switch
+      color="#245C45"
+      checked="{{important}}"
+      bindchange="onImportantChange"
+    />
+  </view>
+
+  <view class="field">
+    <text class="field-label required">存放位置</text>
+    <view class="select-field" bindtap="chooseLocation">
+      <text class="{{locationPath ? '' : 'placeholder'}}">{{locationPath || '请选择位置'}}</text>
+      <text class="chevron">›</text>
+    </view>
+  </view>
+
+  <view class="field">
+    <text class="field-label">物品照片</text>
+    <view wx:if="{{photoPath}}" class="photo-preview">
+      <image src="{{photoPath}}" mode="aspectFill" bindtap="choosePhoto" />
+      <view class="photo-remove" catchtap="removePhoto">×</view>
+    </view>
+    <view wx:else class="photo-add" bindtap="choosePhoto">
+      <text class="photo-add-icon">＋</text>
+      <text>拍照或选择图片</text>
+    </view>
+  </view>
+
+  <view class="more-toggle" bindtap="toggleMore">
+      <text>{{categoryIndex === 1 ? '食品日期与更多信息' : '更多信息'}}</text>
+    <text class="more-arrow">{{showMore ? '⌃' : '⌄'}}</text>
+  </view>
+
+  <view wx:if="{{showMore}}" class="more-panel">
+    <view class="field">
+      <text class="field-label">记忆方式</text>
+      <picker
+        range="{{trackingOptions}}"
+        value="{{trackingIndex}}"
+        bindchange="onTrackingChange"
+      >
+        <view class="select-field">
+          <text>{{trackingOptions[trackingIndex]}}</text>
+          <text class="chevron">›</text>
+        </view>
+      </picker>
+      <view class="field-help">已根据物品类型和名称推荐，也可以手动修改。</view>
+    </view>
+
+    <view wx:if="{{trackingIndex !== 0}}" class="field">
+      <text class="field-label">当前余量</text>
+      <picker range="{{stockOptions}}" value="{{stockIndex}}" bindchange="onStockChange">
+        <view class="select-field">
+          <text>{{stockOptions[stockIndex]}}</text>
+          <text class="chevron">›</text>
+        </view>
+      </picker>
+    </view>
+
+    <view class="field">
+      <text class="field-label">过期时间</text>
+      <picker
+        range="{{expiryPrecisionOptions}}"
+        value="{{expiryPrecisionIndex}}"
+        bindchange="onExpiryPrecisionChange"
+      >
+        <view class="precision-selector">
+          <text>日期精度</text>
+          <text class="precision-value">{{expiryPrecisionOptions[expiryPrecisionIndex]}} ›</text>
+        </view>
+      </picker>
+      <picker
+        mode="date"
+        fields="{{expiryPickerFields}}"
+        value="{{expiryDate}}"
+        bindchange="onExpiryChange"
+      >
+        <view class="select-field">
+          <text class="{{expiryDate ? '' : 'placeholder'}}">{{expiryDate || '食品、药品等可设置'}}</text>
+          <text class="chevron">›</text>
+        </view>
+      </picker>
+      <view wx:if="{{expiryDate}}" class="expiry-options">
+        <picker
+          class="reminder-picker"
+          range="{{reminderOptions}}"
+          value="{{reminderIndex}}"
+          bindchange="onReminderChange"
+        >
+          <text class="reminder-value">{{reminderOptions[reminderIndex]}} ›</text>
+        </picker>
+        <text class="clear-expiry" bindtap="clearExpiry">清除日期</text>
+      </view>
+      <view wx:if="{{expirySourceText}}" class="field-help">原始描述：{{expirySourceText}}</view>
+      <view class="field-help">提醒会在打开小程序时显示，不会发送系统通知</view>
+    </view>
+
+    <view class="field">
+      <text class="field-label">精确数量（可留空）</text>
+      <view class="quantity-fields">
+        <input
+          class="input quantity-input"
+          value="{{quantity}}"
+          type="number"
+          maxlength="5"
+          placeholder="不确定就留空"
+          bindinput="onQuantityInput"
+        />
+        <input
+          class="input unit-input"
+          value="{{quantityUnit}}"
+          maxlength="12"
+          placeholder="单位，如包、盒"
+          bindinput="onQuantityUnitInput"
+        />
+      </view>
+    </view>
+
+    <view class="field">
+      <text class="field-label">标签</text>
+      <input
+        class="input"
+        value="{{tagsText}}"
+        maxlength="120"
+        placeholder="用逗号分隔，例如：证件，重要"
+        bindinput="onTagsInput"
+      />
+      <view class="field-help">最多 8 个标签，每个不超过 12 个字</view>
+    </view>
+
+    <view class="field">
+      <text class="field-label">备注</text>
+      <textarea
+        class="textarea"
+        value="{{remark}}"
+        maxlength="500"
+        placeholder="补充型号、颜色或寻找提示"
+        bindinput="onRemarkInput"
+      />
+    </view>
+  </view>
+
+  <view class="fixed-bottom">
+    <button
+      wx:if="{{mode === 'add'}}"
+      class="secondary-button"
+      loading="{{saving}}"
+      bindtap="saveAndContinue"
+    >保存并继续</button>
+    <button
+      class="primary-button"
+      loading="{{saving}}"
+      bindtap="saveAndFinish"
+    >{{mode === 'edit' ? '保存修改' : '保存'}}</button>
+  </view>
+</view>

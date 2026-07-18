@@ -1,0 +1,44 @@
+.review-header {
+  margin: 18rpx 0 28rpx;
+}
+
+.review-card {
+  margin-bottom: 20rpx;
+  padding: 28rpx;
+}
+
+.review-name-row {
+  display: flex;
+  align-items: center;
+}
+
+.review-name {
+  margin-right: 12rpx;
+  font-size: 34rpx;
+  font-weight: 750;
+}
+
+.review-path {
+  margin-top: 14rpx;
+  color: var(--color-primary);
+  font-size: 28rpx;
+  font-weight: 650;
+}
+
+.review-meta {
+  margin-top: 10rpx;
+  color: var(--color-muted);
+  font-size: 24rpx;
+}
+
+.review-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12rpx;
+  margin-top: 24rpx;
+}
+
+.review-actions button {
+  margin: 0;
+  font-size: 25rpx;
+}

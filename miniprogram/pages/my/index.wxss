@@ -1,0 +1,163 @@
+.my-page {
+  padding-top: 38rpx;
+  padding-bottom: 80rpx;
+}
+
+.overview {
+  display: flex;
+  margin-top: 32rpx;
+  padding: 30rpx 12rpx;
+}
+
+.overview-cell {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+}
+
+.overview-cell + .overview-cell {
+  border-left: 1rpx solid var(--color-line);
+}
+
+.overview-number {
+  color: var(--color-primary);
+  font-size: 42rpx;
+  font-weight: 750;
+}
+
+.overview-label {
+  margin-top: 4rpx;
+  color: var(--color-muted);
+  font-size: 24rpx;
+}
+
+.section-title {
+  margin-bottom: 18rpx;
+}
+
+.backup-card {
+  display: flex;
+  align-items: center;
+  padding: 24rpx;
+}
+
+.reminder-card {
+  display: flex;
+  align-items: center;
+  padding: 24rpx;
+}
+
+.ai-settings-card {
+  display: flex;
+  align-items: center;
+  padding: 24rpx;
+}
+
+.ai-settings-icon {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 70rpx;
+  height: 70rpx;
+  margin-right: 18rpx;
+  border-radius: 24rpx;
+  background: var(--color-primary);
+  color: #fff;
+  font-size: 34rpx;
+}
+
+.reminder-icon {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 70rpx;
+  height: 70rpx;
+  margin-right: 18rpx;
+  border-radius: 35rpx;
+  background: #fbe7d3;
+  color: var(--color-accent);
+  font-size: 36rpx;
+  font-weight: 750;
+}
+
+.reminder-main {
+  min-width: 0;
+  flex: 1;
+}
+
+.backup-icon {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 82rpx;
+  height: 82rpx;
+  margin-right: 20rpx;
+  border-radius: 22rpx;
+  background: var(--color-primary-soft);
+  color: var(--color-primary);
+  font-size: 42rpx;
+}
+
+.backup-content {
+  min-width: 0;
+  flex: 1;
+}
+
+.backup-title,
+.note-title,
+.privacy-title {
+  font-size: 29rpx;
+  font-weight: 650;
+}
+
+.backup-description,
+.note-text,
+.privacy-text {
+  margin-top: 7rpx;
+  color: var(--color-muted);
+  font-size: 24rpx;
+}
+
+.backup-time {
+  margin-top: 12rpx;
+  color: var(--color-accent);
+  font-size: 23rpx;
+}
+
+.backup-button {
+  margin-top: 16rpx;
+}
+
+.restore-note {
+  padding: 24rpx;
+}
+
+.privacy-card {
+  display: flex;
+  padding: 24rpx;
+}
+
+.privacy-mark {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 52rpx;
+  height: 52rpx;
+  margin-right: 18rpx;
+  border-radius: 26rpx;
+  background: var(--color-primary);
+  color: #fff;
+  font-size: 26rpx;
+}
+
+.version {
+  margin-top: 54rpx;
+  color: #aaa99f;
+  font-size: 23rpx;
+  text-align: center;
+}

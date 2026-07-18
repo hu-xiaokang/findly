@@ -1,0 +1,47 @@
+<view wx:if="{{draft}}" class="page ai-location-confirm-page">
+  <view class="page-title">确认位置结构</view>
+  <view class="page-subtitle">已有位置会被跳过，只会一次性创建缺失的实际空间和容器。</view>
+
+  <view wx:if="{{modelWarnings.length}}" class="warning-card card">
+    <view wx:for="{{modelWarnings}}" wx:key="*this">• {{item}}</view>
+  </view>
+
+  <view
+    wx:for="{{paths}}"
+    wx:for-index="pathIndex"
+    wx:key="clientPathId"
+    class="path-card card"
+  >
+    <view class="path-header">
+      <text>位置路径 {{pathIndex + 1}}</text>
+      <text class="remove-link" data-index="{{pathIndex}}" bindtap="removePath">删除</text>
+    </view>
+    <view class="path-edit-row">
+      <input
+        class="path-input"
+        value="{{item.pathText}}"
+        maxlength="520"
+        data-index="{{pathIndex}}"
+        bindinput="onPathInput"
+        bindconfirm="applyPath"
+      />
+      <button class="apply-button" data-index="{{pathIndex}}" bindtap="applyPath">应用</button>
+    </view>
+    <view class="path-help">使用“→”分隔实体。修改后点击应用。</view>
+    <view wx:if="{{item.dirty}}" class="dirty-note">修改尚未应用</view>
+    <view class="status {{item.statusType}}">{{item.statusText}}</view>
+    <view wx:for="{{item.warnings}}" wx:for-item="warning" wx:key="*this" class="path-warning">✓ {{warning}}</view>
+    <view wx:for="{{item.issues}}" wx:for-item="issue" wx:key="*this" class="path-issue">• {{issue}}</view>
+  </view>
+
+  <view class="cancel-link" bindtap="cancelDraft">取消并删除草稿</view>
+
+  <view class="fixed-bottom">
+    <button
+      class="primary-button"
+      disabled="{{!canCommit}}"
+      loading="{{committing}}"
+      bindtap="commit"
+    >{{issueCount ? '还有 ' + issueCount + ' 个问题' : '确认创建位置'}}</button>
+  </view>
+</view>

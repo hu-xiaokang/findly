@@ -1,0 +1,46 @@
+<view wx:if="{{parsed}}" class="page restore-page">
+  <view class="restore-hero">
+    <view class="restore-icon">↺</view>
+    <view class="page-title">确认备份内容</view>
+    <view class="page-subtitle">检查无误后再覆盖当前数据。</view>
+  </view>
+
+  <view class="summary card">
+    <view class="summary-row">
+      <text class="summary-label">备份时间</text>
+      <text class="summary-value">{{exportedLabel}}</text>
+    </view>
+    <view class="summary-row">
+      <text class="summary-label">位置</text>
+      <text class="summary-value">{{parsed.summary.locationCount}} 个</text>
+    </view>
+    <view class="summary-row">
+      <text class="summary-label">物品</text>
+      <text class="summary-value">{{parsed.summary.itemCount}} 件</text>
+    </view>
+    <view class="summary-row">
+      <text class="summary-label">标签</text>
+      <text class="summary-value">{{parsed.summary.tagCount}} 个</text>
+    </view>
+    <view class="summary-row">
+      <text class="summary-label">变化记录</text>
+      <text class="summary-value">{{parsed.summary.activityCount}} 条</text>
+    </view>
+    <view class="summary-row">
+      <text class="summary-label">曾放位置</text>
+      <text class="summary-value">{{parsed.summary.locationAppearanceCount}} 条</text>
+    </view>
+  </view>
+
+  <view class="warning card">
+    <view class="warning-title">恢复前请注意</view>
+    <view class="warning-item">• 这是覆盖恢复，不会与当前数据合并。</view>
+    <view class="warning-item">• 当前数据和本地照片将在成功恢复后删除。</view>
+    <view class="warning-item">• 备份中的 {{parsed.summary.omittedImageCount}} 张照片未包含在文件里，无法恢复。</view>
+    <view class="warning-item">• 写入失败时会保留当前数据。</view>
+  </view>
+
+  <view class="fixed-bottom">
+    <button class="danger-button" loading="{{restoring}}" bindtap="restore">覆盖并恢复</button>
+  </view>
+</view>

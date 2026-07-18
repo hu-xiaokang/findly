@@ -1,0 +1,51 @@
+name: 问题反馈
+description: 报告可以稳定复现的功能或显示问题
+title: "[Bug] "
+body:
+  - type: markdown
+    attributes:
+      value: 提交前请删除截图、备份和日志中的个人物品、位置与 API Key。
+  - type: textarea
+    id: summary
+    attributes:
+      label: 问题描述
+      description: 实际发生了什么？
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 复现步骤
+      placeholder: |
+        1. 打开……
+        2. 点击……
+        3. 看到……
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: 期望结果
+    validations:
+      required: true
+  - type: dropdown
+    id: environment
+    attributes:
+      label: 运行环境
+      options:
+        - 微信开发者工具
+        - iOS 微信
+        - Android 微信
+        - 其他
+    validations:
+      required: true
+  - type: textarea
+    id: version
+    attributes:
+      label: 版本信息
+      description: 微信版本、基础库版本、代码提交或发行版本。
+  - type: textarea
+    id: extra
+    attributes:
+      label: 补充信息
+      description: 可提供已脱敏的截图或错误提示，请勿上传真实备份和密钥。

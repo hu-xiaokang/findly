@@ -1,0 +1,130 @@
+<view class="page expiry-page">
+  <view class="expiry-header">
+    <view class="header-copy">
+      <view class="page-title">到期提醒</view>
+      <view class="page-subtitle">食品、药品等，临近日期时顺手处理。</view>
+    </view>
+    <button class="add-food-button" bindtap="addFood">＋ 记食品</button>
+  </view>
+
+  <view class="expiry-summary card">
+    <view class="summary-cell">
+      <text class="summary-number danger-number">{{todayCount}}</text>
+      <text class="summary-label">今天/已过期</text>
+    </view>
+    <view class="summary-cell">
+      <text class="summary-number warning-number">{{sevenDayCount}}</text>
+      <text class="summary-label">7 天内</text>
+    </view>
+    <view class="summary-cell">
+      <text class="summary-number">{{missingDateCount}}</text>
+      <text class="summary-label">未设日期</text>
+    </view>
+  </view>
+
+  <view class="tabs">
+    <view
+      class="tab {{tab === 'urgent' ? 'active' : ''}}"
+      data-tab="urgent"
+      bindtap="changeTab"
+    >待处理 {{urgentCount}}</view>
+    <view
+      class="tab {{tab === 'missing' ? 'active' : ''}}"
+      data-tab="missing"
+      bindtap="changeTab"
+    >待补日期 {{missingDateCount}}</view>
+    <view
+      class="tab {{tab === 'all' ? 'active' : ''}}"
+      data-tab="all"
+      bindtap="changeTab"
+    >全部记录 {{activeFoodCount}}</view>
+    <view
+      class="tab {{tab === 'processed' ? 'active' : ''}}"
+      data-tab="processed"
+      bindtap="changeTab"
+    >已处理 {{processedCount}}</view>
+  </view>
+
+  <view wx:if="{{items.length}}" class="expiry-list">
+    <view wx:for="{{items}}" wx:key="id" class="expiry-item card">
+      <view class="item-click-area" data-id="{{item.id}}" bindtap="openItem">
+        <image wx:if="{{item.imagePath}}" class="item-thumb" src="{{item.imagePath}}" mode="aspectFill" />
+        <view wx:else class="item-thumb item-placeholder">{{item.category === 'medicine' ? '药' : (item.category === 'food' ? '食' : '物')}}</view>
+        <view class="item-main">
+          <view class="item-name-line">
+            <view class="item-name">{{item.name}}</view>
+            <text class="quantity">{{item.quantityLabel}}</text>
+          </view>
+          <view class="path-text single-line">{{item.path}}</view>
+          <view wx:if="{{item.status === 'active' && item.expiryDate}}" class="expiry-status {{item.expiryMeta.badgeClass}}">
+            {{item.expiryMeta.label}}
+          </view>
+          <view wx:elif="{{item.status === 'active'}}" class="expiry-status no-date">未设置到期日期</view>
+          <view wx:else class="processed-meta">{{item.statusLabel}} · {{item.processedLabel}}</view>
+          <view wx:if="{{item.snoozed && item.status === 'active'}}" class="snoozed-label">已延后提醒</view>
+        </view>
+        <text class="chevron">›</text>
+      </view>
+
+      <view wx:if="{{item.status === 'active'}}" class="food-actions">
+        <button
+          wx:if="{{!item.expiryDate}}"
+          class="food-action primary-action"
+          data-id="{{item.id}}"
+          catchtap="editExpiry"
+        >设置日期</button>
+        <button
+          class="food-action"
+          data-id="{{item.id}}"
+          catchtap="confirmStillHere"
+        >还在</button>
+        <button
+          wx:if="{{item.expiryMeta.state !== 'expired'}}"
+          class="food-action primary-action"
+          data-id="{{item.id}}"
+          catchtap="markConsumed"
+        >{{item.finishLabel}}</button>
+        <button
+          class="food-action"
+          data-id="{{item.id}}"
+          catchtap="markLow"
+        >不多了</button>
+        <button
+          class="food-action"
+          data-id="{{item.id}}"
+          catchtap="updateRemaining"
+        >还剩一些</button>
+        <button
+          class="food-action danger-action"
+          data-id="{{item.id}}"
+          catchtap="markDiscarded"
+        >丢弃</button>
+        <button
+          wx:if="{{tab === 'urgent'}}"
+          class="food-action"
+          data-id="{{item.id}}"
+          catchtap="remindTomorrow"
+        >明天提醒</button>
+      </view>
+      <view wx:else class="processed-actions">
+        <text>误操作了？</text>
+        <button class="restore-button" data-id="{{item.id}}" catchtap="restoreItem">再次购入 / 恢复</button>
+      </view>
+    </view>
+  </view>
+
+  <view wx:else class="empty card expiry-empty">
+    <view class="empty-icon">{{tab === 'processed' ? '↺' : (tab === 'missing' ? '◷' : '✓')}}</view>
+    <view class="empty-title">
+      {{tab === 'urgent' ? '暂时没有需要处理的到期记录' : (tab === 'missing' ? '所有记录都已设置日期' : (tab === 'processed' ? '还没有处理记录' : '还没有食品或药品记录'))}}
+    </view>
+    <view class="empty-text">
+      {{tab === 'urgent' ? '临近设定日期时，会自动出现在这里。' : (tab === 'missing' ? '新录入但尚未填写日期的食品和药品会显示在这里。' : '食品和药品即使暂未设置日期，也会先收在这里。')}}
+    </view>
+    <button wx:if="{{tab === 'all'}}" class="secondary-button empty-button" bindtap="addFood">记录一件食品</button>
+  </view>
+
+  <view class="safety-note">
+    日期来自你的记录，仅用于提醒。食品请结合包装和储存情况判断；药品请遵循说明书或专业建议处理。
+  </view>
+</view>

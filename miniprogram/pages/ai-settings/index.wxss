@@ -1,0 +1,95 @@
+.ai-settings-page {
+  padding-top: 30rpx;
+  padding-bottom: 80rpx;
+}
+
+.privacy-notice {
+  margin-bottom: 32rpx;
+  padding: 24rpx;
+  border-color: #d8e5db;
+  background: #f2f8f3;
+}
+
+.notice-title {
+  color: var(--color-primary);
+  font-weight: 650;
+}
+
+.notice-text {
+  margin-top: 8rpx;
+  color: var(--color-muted);
+  font-size: 24rpx;
+}
+
+.switch-field {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.fixed-value {
+  padding: 23rpx 24rpx;
+  border-radius: 20rpx;
+  background: #ece8df;
+  color: var(--color-muted);
+}
+
+.weak-warning {
+  margin-top: 10rpx;
+  color: var(--color-accent);
+  font-size: 23rpx;
+}
+
+.key-actions {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 10rpx;
+  font-size: 23rpx;
+}
+
+.clear-key {
+  color: var(--color-danger);
+}
+
+.key-note {
+  color: var(--color-muted);
+}
+
+.status-card {
+  display: flex;
+  align-items: center;
+  margin-top: 34rpx;
+  padding: 22rpx;
+}
+
+.status-card.verified {
+  border-color: #bfd6c6;
+  background: #f2f8f3;
+}
+
+.status-mark {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 54rpx;
+  height: 54rpx;
+  margin-right: 16rpx;
+  border-radius: 27rpx;
+  background: #fbe7d3;
+  color: var(--color-accent);
+  font-weight: 750;
+}
+
+.verified .status-mark {
+  background: var(--color-primary);
+  color: #fff;
+}
+
+.status-title {
+  font-weight: 650;
+}
+
+.status-text {
+  color: var(--color-muted);
+  font-size: 23rpx;
+}

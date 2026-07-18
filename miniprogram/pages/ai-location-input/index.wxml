@@ -1,0 +1,42 @@
+<view class="page ai-location-input-page">
+  <view class="ai-mark">✦</view>
+  <view class="page-title">描述你的收纳空间</view>
+  <view class="page-subtitle">适合一次建立房间、柜子、抽屉和收纳箱。确认前不会写入位置树。</view>
+
+  <view wx:if="{{!ready}}" class="setup-card card">
+    <view class="setup-title">智能录入尚未配置</view>
+    <view class="setup-text">先填写自己的模型名称和 API Key，并完成验证。</view>
+    <button class="secondary-button setup-button" bindtap="openSettings">去设置</button>
+  </view>
+
+  <view class="existing-note card">
+    <view class="existing-title">已有 {{locationCount}} 个位置</view>
+    <view class="existing-text">模型会优先复用已有位置的规范名称，只提议补充缺失实体。</view>
+  </view>
+
+  <view class="input-card card">
+    <textarea
+      class="description-input"
+      value="{{description}}"
+      maxlength="2000"
+      placeholder="例如：主卧有衣柜和床头柜，衣柜里有文件袋；厨房有橱柜和置物架。"
+      bindinput="onDescriptionInput"
+    />
+    <view class="input-footer">
+      <text class="example-link" bindtap="useExample">使用示例</text>
+      <text>{{description.length}} / 2000</text>
+    </view>
+  </view>
+
+  <view class="rule-note">只创建实际空间和容器。“第二层、最上方、靠左”等描述不会创建为位置。</view>
+
+  <button
+    class="primary-button recognize-button"
+    loading="{{recognizing}}"
+    disabled="{{recognizing}}"
+    bindtap="recognize"
+  >{{recognizing ? '正在生成…' : '生成位置结构'}}</button>
+  <button wx:if="{{recognizing}}" class="ghost-button cancel-button" bindtap="cancelRecognition">取消</button>
+
+  <view class="privacy-footnote">本次描述和已有位置路径会发送到你配置的模型服务；不会发送位置 ID、物品、照片或备注。</view>
+</view>

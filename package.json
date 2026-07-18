@@ -1,0 +1,19 @@
+{
+  "name": "findly-wechat-miniprogram",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "description": "本地优先的家庭物品记忆微信小程序",
+  "scripts": {
+    "test": "node tests/memory-services.smoke.mjs",
+    "typecheck": "tsc --noEmit",
+    "check:repo": "node scripts/check-release.mjs",
+    "check": "npm run check:repo && npm run typecheck && npm test"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "devDependencies": {
+    "typescript": "4.1.2"
+  }
+}

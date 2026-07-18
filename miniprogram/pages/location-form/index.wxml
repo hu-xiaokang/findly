@@ -1,0 +1,67 @@
+<view class="page form-page">
+  <view wx:if="{{mode === 'add'}}" class="ai-create-card card" bindtap="openAiLocationCreate">
+    <view class="ai-create-icon">✦</view>
+    <view class="ai-create-main">
+      <view class="ai-create-title">需要一次创建多个位置？</view>
+      <view class="ai-create-text">用一句话描述房间、柜子和收纳箱，确认后批量补齐。</view>
+    </view>
+    <text class="chevron">›</text>
+  </view>
+
+  <view class="field">
+    <text class="field-label required">位置名称</text>
+    <input
+      class="input"
+      value="{{name}}"
+      maxlength="30"
+      placeholder="例如：主卧、衣柜、蓝色收纳箱"
+      focus="{{mode === 'add'}}"
+      bindinput="onNameInput"
+    />
+  </view>
+
+  <view class="field">
+    <text class="field-label">上级位置</text>
+    <view class="select-field" bindtap="chooseParent">
+      <text>{{parentPath}}</text>
+      <text class="chevron">›</text>
+    </view>
+  </view>
+
+  <view class="field">
+    <text class="field-label">位置类型</text>
+    <picker range="{{typeOptions}}" value="{{typeIndex}}" bindchange="onTypeChange">
+      <view class="select-field">
+        <text class="{{type ? '' : 'placeholder'}}">{{type || '请选择，可不填'}}</text>
+        <text class="chevron">›</text>
+      </view>
+    </picker>
+  </view>
+
+  <view class="field">
+    <text class="field-label">位置照片</text>
+    <view wx:if="{{photoPath}}" class="photo-preview">
+      <image src="{{photoPath}}" mode="aspectFill" bindtap="choosePhoto" />
+      <view class="photo-remove" catchtap="removePhoto">×</view>
+    </view>
+    <view wx:else class="photo-add" bindtap="choosePhoto">
+      <text class="photo-add-icon">＋</text>
+      <text>拍照或选择图片</text>
+    </view>
+  </view>
+
+  <view class="field">
+    <text class="field-label">备注</text>
+    <textarea
+      class="textarea"
+      value="{{remark}}"
+      maxlength="500"
+      placeholder="补充颜色、外观或寻找提示"
+      bindinput="onRemarkInput"
+    />
+  </view>
+
+  <button class="primary-button save-button" loading="{{saving}}" bindtap="save">
+    保存位置
+  </button>
+</view>

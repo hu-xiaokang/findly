@@ -1,0 +1,21 @@
+# WeChat DevTools local settings
+project.private.config.json
+
+# macOS / editors
+.DS_Store
+.idea/
+.vscode/
+*.swp
+
+# Node.js / generated output
+node_modules/
+miniprogram_npm/
+coverage/
+dist/
+*.log
+
+# Local secrets and environment files
+.env
+.env.*
+!.env.example
+*.local

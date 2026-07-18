@@ -1,0 +1,82 @@
+.ai-location-input-page {
+  padding-top: 44rpx;
+  padding-bottom: 80rpx;
+  text-align: center;
+}
+
+.ai-mark {
+  display: flex;
+  width: 92rpx;
+  height: 92rpx;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 20rpx;
+  border-radius: 46rpx;
+  background: var(--color-primary);
+  color: #fff;
+  font-size: 44rpx;
+}
+
+.setup-card,
+.existing-note,
+.input-card {
+  margin-top: 24rpx;
+  padding: 22rpx;
+  text-align: left;
+}
+
+.setup-title,
+.existing-title {
+  color: var(--color-primary);
+  font-weight: 700;
+}
+
+.setup-text,
+.existing-text,
+.rule-note,
+.privacy-footnote {
+  margin-top: 7rpx;
+  color: var(--color-muted);
+  font-size: 23rpx;
+  text-align: left;
+}
+
+.setup-button {
+  margin-top: 16rpx;
+}
+
+.description-input {
+  width: 100%;
+  min-height: 340rpx;
+  font-size: 29rpx;
+  line-height: 1.65;
+}
+
+.input-footer {
+  display: flex;
+  justify-content: space-between;
+  color: var(--color-muted);
+  font-size: 22rpx;
+}
+
+.example-link {
+  color: var(--color-primary);
+  font-weight: 650;
+}
+
+.rule-note {
+  margin-top: 22rpx;
+  line-height: 1.6;
+}
+
+.recognize-button {
+  margin-top: 30rpx;
+}
+
+.cancel-button {
+  margin-top: 14rpx;
+}
+
+.privacy-footnote {
+  margin-top: 34rpx;
+}

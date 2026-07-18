@@ -1,0 +1,46 @@
+<view wx:if="{{item}}" class="page item-locations-page">
+  <view class="page-title">曾放过的位置</view>
+  <view class="page-subtitle">
+    这里只保留“{{item.name}}”直接关联过的不同位置，重复位置会自动合并。
+  </view>
+
+  <view class="current-card card">
+    <view class="section-kicker">当前位置</view>
+    <view class="current-path">{{currentPath}}</view>
+  </view>
+
+  <view class="guide-note">
+    移动收纳箱、柜子等位置本身不会增加记录。找到物品后，可以直接把曾放位置设为当前位置。
+  </view>
+
+  <view wx:if="{{appearances.length}}" class="appearance-list">
+    <view wx:for="{{appearances}}" wx:key="id" class="appearance-card card">
+      <view class="appearance-main">
+        <view class="appearance-path">{{item.path}}</view>
+        <view wx:if="{{item.deleted}}" class="deleted-label">位置已删除</view>
+      </view>
+      <view class="appearance-actions">
+        <button
+          wx:if="{{!item.deleted}}"
+          class="found-button"
+          data-id="{{item.id}}"
+          bindtap="useLocation"
+        >在这里找到了</button>
+        <button
+          class="remove-button {{item.deleted ? 'remove-button-alone' : ''}}"
+          data-id="{{item.id}}"
+          bindtap="removeLocation"
+        >移除</button>
+      </view>
+    </view>
+  </view>
+
+  <view wx:else class="empty-card card">
+    <view class="empty-title">暂无其他位置</view>
+    <view class="empty-note">以后直接调整这件物品的位置，这里会自动保留曾经关联过的位置。</view>
+  </view>
+
+  <view wx:if="{{!canSetCurrent}}" class="inactive-note">
+    这条物品记录已结束，恢复记录后才能重新设置当前位置。
+  </view>
+</view>

@@ -1,0 +1,280 @@
+.item-detail-page {
+  padding-top: 20rpx;
+  padding-bottom: 90rpx;
+}
+
+.photo-hero {
+  overflow: hidden;
+  width: 100%;
+  height: 480rpx;
+  border-radius: 30rpx;
+  background: #e6e9e3;
+}
+
+.photo-hero image {
+  width: 100%;
+  height: 100%;
+}
+
+.photo-empty {
+  height: 310rpx;
+}
+
+.photo-fallback {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  color: var(--color-muted);
+  font-size: 25rpx;
+}
+
+.fallback-mark {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100rpx;
+  height: 100rpx;
+  margin-bottom: 18rpx;
+  border-radius: 50rpx;
+  background: var(--color-primary-soft);
+  color: var(--color-primary);
+  font-size: 42rpx;
+  font-weight: 700;
+}
+
+.main-detail-card {
+  position: relative;
+  z-index: 2;
+  margin-top: -34rpx;
+  padding: 34rpx 30rpx 28rpx;
+}
+
+.activity-card {
+  margin-top: 24rpx;
+  padding: 28rpx 30rpx;
+}
+
+.activity-card .updated-line {
+  margin-top: 18rpx;
+  padding-top: 18rpx;
+}
+
+.name-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 34rpx;
+}
+
+.name-main {
+  min-width: 0;
+  flex: 1;
+}
+
+.detail-name {
+  font-size: 42rpx;
+  font-weight: 750;
+}
+
+.detail-quantity {
+  flex: none;
+  margin: 9rpx 0 0 18rpx;
+  color: var(--color-accent);
+  font-size: 28rpx;
+  font-weight: 650;
+}
+
+.identity-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-top: 12rpx;
+}
+
+.category-badge,
+.important-badge,
+.status-badge {
+  margin: 0 9rpx 7rpx 0;
+  padding: 5rpx 13rpx;
+  border-radius: 999rpx;
+  font-size: 21rpx;
+}
+
+.category-general {
+  background: var(--color-primary-soft);
+  color: var(--color-primary);
+}
+
+.category-food {
+  background: #fff1cf;
+  color: #8c641a;
+}
+
+.category-medicine {
+  background: #e8edf7;
+  color: #526b92;
+}
+
+.important-badge {
+  background: #f7e7d8;
+  color: #9a562e;
+}
+
+.status-badge {
+  background: #eee8dc;
+  color: var(--color-muted);
+}
+
+.processed-banner {
+  margin: -8rpx 0 24rpx;
+  padding: 17rpx 19rpx;
+  border-radius: 16rpx;
+  background: #eee8dc;
+  color: var(--color-muted);
+  font-size: 23rpx;
+}
+
+.detail-block {
+  margin-top: 26rpx;
+}
+
+.detail-label {
+  margin-bottom: 10rpx;
+  color: var(--color-muted);
+  font-size: 24rpx;
+}
+
+.location-path {
+  color: var(--color-primary);
+  font-size: 30rpx;
+  font-weight: 620;
+}
+
+.past-location-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 22rpx;
+  padding: 20rpx 22rpx;
+  border-radius: 18rpx;
+  background: var(--color-primary-soft);
+}
+
+.past-location-title {
+  color: var(--color-primary);
+  font-size: 26rpx;
+  font-weight: 650;
+}
+
+.past-location-note {
+  margin-top: 4rpx;
+  color: var(--color-muted);
+  font-size: 22rpx;
+}
+
+.past-location-chevron {
+  margin-left: 18rpx;
+  color: var(--color-primary);
+  font-size: 42rpx;
+  line-height: 1;
+}
+
+.remark-text {
+  white-space: pre-wrap;
+}
+
+.expiry-line {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.expiry-date {
+  margin-right: 14rpx;
+  font-size: 30rpx;
+  font-weight: 650;
+}
+
+.expiry-badge {
+  padding: 6rpx 14rpx;
+  border-radius: 999rpx;
+  font-size: 23rpx;
+}
+
+.expiry-expired {
+  background: #f8dfdc;
+  color: #a13f38;
+}
+
+.expiry-today {
+  background: #fbe7d3;
+  color: #a45825;
+}
+
+.expiry-warning {
+  background: #fff1cf;
+  color: #8c641a;
+}
+
+.expiry-future {
+  background: var(--color-primary-soft);
+  color: var(--color-primary);
+}
+
+.remind-text {
+  margin-top: 8rpx;
+  color: var(--color-muted);
+  font-size: 23rpx;
+}
+
+.precision-note,
+.source-text {
+  margin-top: 8rpx;
+  color: var(--color-muted);
+  font-size: 23rpx;
+}
+
+.updated-line {
+  margin-top: 34rpx;
+  padding-top: 22rpx;
+  border-top: 1rpx solid var(--color-line);
+  color: var(--color-muted);
+  font-size: 23rpx;
+}
+
+.action-grid {
+  display: flex;
+  margin-top: 24rpx;
+}
+
+.action-grid button {
+  flex: 1;
+}
+
+.action-grid button + button {
+  margin-left: 18rpx;
+}
+
+.delete-button {
+  margin-top: 18rpx;
+}
+
+.important-button {
+  margin-top: 18rpx;
+}
+
+.food-action-grid {
+  display: flex;
+  margin-top: 18rpx;
+}
+
+.food-action-grid button {
+  flex: 1;
+}
+
+.food-action-grid button + button {
+  margin-left: 18rpx;
+}
